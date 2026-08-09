@@ -1,0 +1,24 @@
+# Python virtual environment
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Database (will be created fresh on server)
+nail_disease_db.sqlite
+
+# IDE
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Model weights (upload separately if needed)
+*.h5
+*.pkl
+*.pt
