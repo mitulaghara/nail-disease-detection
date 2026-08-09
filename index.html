@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DermaNail AI – Clinical Grade Nail Pathologies</title>
-  <meta name="description" content="AI-powered nail pathology classification trained on 3,835 images using MobileNetV3, EfficientNetB0 & ResNet50." />
+  <title>NailVision AI – AI-Powered Preliminary Nail Health Screening</title>
+  <meta name="description" content="NailVision AI is an AI-powered preliminary nail health screening web application designed to analyze visible characteristics of nail images." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -21,423 +21,971 @@
     <div class="grid-mesh"></div>
   </div>
 
-  <!-- ============ NAVBAR ============ -->
+  <!-- ============ HEADER / TOP NAVIGATION ============ -->
   <nav class="navbar" id="navbar">
     <div class="nav-container">
-      <a href="#home" class="nav-logo">
+      <a href="#/home" class="nav-logo">
         <div class="logo-badge">
           <i class="fa-solid fa-microscope"></i>
         </div>
-        <span class="logo-text">DermaNail <span class="logo-highlight">AI</span></span>
+        <span class="logo-text">NailVision <span class="logo-highlight">AI</span></span>
       </a>
+      
       <ul class="nav-links">
-        <li><a href="#home" class="nav-link active">Home</a></li>
-        <li><a href="#detect" class="nav-link">Diagnostic Hub</a></li>
-        <li><a href="#diseases" class="nav-link">Pathology Index</a></li>
-        <li><a href="#workflow" class="nav-link">AI Pipeline</a></li>
-        <li><a href="#models" class="nav-link">Models</a></li>
+        <li><a href="#/home" class="nav-link" data-route="home">Home</a></li>
+        <li><a href="#/scan" class="nav-link" data-route="scan">Scan My Nail</a></li>
+        <li><a href="#/diseases" class="nav-link" data-route="diseases">Supported Diseases</a></li>
+        <li><a href="#/accuracy" class="nav-link" data-route="accuracy">Accuracy</a></li>
+        <li><a href="#/help" class="nav-link" data-route="help">Help</a></li>
+        <li><a href="#/feedback" class="nav-link" data-route="feedback">Feedback</a></li>
+        <li class="auth-only-link" style="display:none;"><a href="#/history" class="nav-link" data-route="history">Scan History</a></li>
+        <li class="auth-only-link" style="display:none;"><a href="#/compare" class="nav-link" data-route="compare">Compare Progress</a></li>
       </ul>
-      <a href="#detect" class="nav-cta">
-        <i class="fa-solid fa-bolt"></i> Run Diagnostic
-      </a>
-      <button class="hamburger" id="hamburger" aria-label="Toggle Navigation Menu">
-        <span></span><span></span><span></span>
-      </button>
+
+      <div class="nav-right-group">
+        <!-- Main CTA -->
+        <a href="#/scan" class="nav-cta">
+          <i class="fa-solid fa-camera"></i> SCAN MY NAIL
+        </a>
+
+        <!-- Guest Auth Buttons -->
+        <div class="guest-nav-actions" id="guest-nav-actions">
+          <a href="#/login" class="btn-login-nav"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+          <a href="#/register" class="btn-register-nav"><i class="fa-solid fa-user-plus"></i> Register</a>
+        </div>
+
+        <!-- Logged-in User Profile Pill -->
+        <div class="user-nav-profile" id="user-nav-profile" style="display:none;">
+          <a href="#/profile" class="user-pill-btn" title="View Profile">
+            <div class="u-avatar-sm" id="u-avatar-sm">U</div>
+            <span class="u-name-sm" id="u-name-sm">User</span>
+          </a>
+        </div>
+
+        <!-- Hamburger for Mobile Side Drawer -->
+        <button class="hamburger" id="hamburger" aria-label="Toggle Navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </nav>
 
-  <!-- ============ HERO SECTION ============ -->
-  <section class="hero" id="home">
-    <div class="hero-content">
-      <div class="hero-pill">
-        <div class="pulse-dot"></div>
-        Clinical Deep Learning · 3,835 Training Images
+  <!-- ============ SIDE DRAWER MENU ============ -->
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <aside class="side-drawer" id="side-drawer">
+    <div class="drawer-header">
+      <div class="nav-logo">
+        <div class="logo-badge"><i class="fa-solid fa-microscope"></i></div>
+        <span class="logo-text">NailVision <span class="logo-highlight">AI</span></span>
       </div>
-      <h1 class="hero-title">
-        Nail Disease Pathology<br />
-        <span class="text-gradient">Detected in Milliseconds</span>
-      </h1>
-      <p class="hero-desc">
-        Empower clinical evaluations with computer vision. Upload fingernail imagery to identify 6 key dermatological conditions with high precision using transfer learning architectures.
-      </p>
-      <div class="hero-stats">
-        <div class="stat-item">
-          <span class="stat-num">3,835</span>
-          <span class="stat-lbl">Dataset Samples</span>
-        </div>
-        <div class="stat-sep"></div>
-        <div class="stat-item">
-          <span class="stat-num">96.8%</span>
-          <span class="stat-lbl">Top Accuracy</span>
-        </div>
-        <div class="stat-sep"></div>
-        <div class="stat-item">
-          <span class="stat-num">&lt;15ms</span>
-          <span class="stat-lbl">Latency</span>
-        </div>
-      </div>
-      <div class="hero-actions">
-        <a href="#detect" class="btn-teal">
-          <i class="fa-solid fa-cloud-arrow-up"></i> Upload Nail Image
-        </a>
-        <a href="#diseases" class="btn-glass">
-          <i class="fa-solid fa-book-medical"></i> Browse Pathologies
-        </a>
+      <button class="drawer-close" id="drawer-close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    
+    <div class="drawer-user-card" id="drawer-user-card">
+      <i class="fa-solid fa-circle-user avatar-icon"></i>
+      <div class="d-user-meta">
+        <span class="d-username" id="d-username">Guest User</span>
+        <span class="d-usersub" id="d-usersub">Create an account to save & track scans</span>
       </div>
     </div>
 
-    <!-- 3D Holographic Card Visual -->
-    <div class="hero-visual">
-      <div class="holo-card">
-        <div class="radar-sweep"></div>
-        <div class="scan-beam"></div>
-        
-        <div class="nail-graphic">
-          <svg viewBox="0 0 160 180" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:140px;height:160px;">
-            <!-- Finger contour -->
-            <path d="M40 50 C40 20, 120 20, 120 50 L120 170 L40 170 Z" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.15)" stroke-width="2"/>
-            <!-- Nail bed -->
-            <path d="M52 45 C52 28, 108 28, 108 45 L108 105 C108 115, 52 115, 52 105 Z" fill="url(#nailHolo)" stroke="var(--primary-teal)" stroke-width="2"/>
-            <!-- Scan reticle grid -->
-            <circle cx="80" cy="70" r="25" stroke="var(--accent-cyan)" stroke-width="1.5" stroke-dasharray="4 2"/>
-            <circle cx="80" cy="70" r="4" fill="var(--primary-teal)"/>
-            <line x1="80" y1="40" x2="80" y2="100" stroke="var(--primary-teal)" stroke-width="1" opacity="0.4"/>
-            <line x1="50" y1="70" x2="110" y2="70" stroke="var(--primary-teal)" stroke-width="1" opacity="0.4"/>
-            <defs>
-              <linearGradient id="nailHolo" x1="52" y1="28" x2="108" y2="115" gradientUnits="userSpaceOnUse">
-                <stop stop-color="rgba(0, 245, 160, 0.25)"/>
-                <stop offset="1" stop-color="rgba(99, 102, 241, 0.15)"/>
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
+    <ul class="drawer-nav-list">
+      <li><a href="#/home" class="drawer-item"><i class="fa-solid fa-house"></i> Home</a></li>
+      <li><a href="#/scan" class="drawer-item highlight"><i class="fa-solid fa-camera"></i> Scan Nail</a></li>
+      <li><a href="#/diseases" class="drawer-item"><i class="fa-solid fa-notes-medical"></i> Supported Diseases</a></li>
+      <li><a href="#/accuracy" class="drawer-item"><i class="fa-solid fa-bullseye"></i> Accuracy Info</a></li>
+      <li><a href="#/help" class="drawer-item"><i class="fa-solid fa-circle-question"></i> Help</a></li>
+      <li><a href="#/feedback" class="drawer-item"><i class="fa-solid fa-comment-dots"></i> Feedback</a></li>
+      <li class="auth-only-link" style="display:none;"><a href="#/history" class="drawer-item"><i class="fa-solid fa-clock-rotate-left"></i> Scan History</a></li>
+      <li class="auth-only-link" style="display:none;"><a href="#/compare" class="drawer-item"><i class="fa-solid fa-code-compare"></i> Compare Progress</a></li>
+      <li class="auth-only-link" style="display:none;"><a href="#/profile" class="drawer-item"><i class="fa-solid fa-user"></i> My Profile</a></li>
+      <li><a href="#/login" class="drawer-item guest-link"><i class="fa-solid fa-right-to-bracket"></i> Login</a></li>
+      <li><a href="#/register" class="drawer-item guest-link"><i class="fa-solid fa-user-plus"></i> Register</a></li>
+      <li><a href="#/admin" class="drawer-item"><i class="fa-solid fa-chart-line"></i> Admin Dashboard</a></li>
+    </ul>
+  </aside>
 
-        <div class="floating-badge badge-top">
-          <i class="fa-solid fa-circle-check" style="color:var(--primary-teal)"></i>
-          <span>MobileNetV3 · 94.2%</span>
-        </div>
-        <div class="floating-badge badge-bottom">
-          <i class="fa-solid fa-dna" style="color:var(--accent-cyan)"></i>
-          <span>Classification Active</span>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- ============ APP PAGES CONTAINER ============ -->
+  <div id="app-viewport">
 
-  <!-- ============ DIAGNOSTIC HUB SECTION ============ -->
-  <section class="detect-sec" id="detect">
-    <div class="container">
-      <div class="section-head">
-        <div class="pill-tag"><i class="fa-solid fa-flask"></i> Interactive Diagnostics</div>
-        <h2 class="sec-title">Run AI Pathology Scan</h2>
-        <p class="sec-sub">Upload a close-up image of the fingernail to receive automated deep learning analysis</p>
-      </div>
-
-      <div class="detect-grid">
-        <!-- LEFT: Controls & Upload -->
-        <div class="detect-left-panel">
-
-          <!-- Model Selector -->
-          <div class="panel-card">
-            <div class="card-title-sm">
-              <i class="fa-solid fa-sliders" style="color:var(--primary-teal)"></i>
-              Select Classification Model Architecture
-            </div>
-            <div class="model-selector-grid" id="model-selector-grid">
-              <div class="model-opt-card active" data-model="mobilenetv3">
-                <div class="m-icon"><i class="fa-solid fa-bolt"></i></div>
-                <div class="m-title">MobileNetV3</div>
-                <div class="m-sub">Fast & Light</div>
-              </div>
-              <div class="model-opt-card" data-model="efficientnetb0">
-                <div class="m-icon"><i class="fa-solid fa-bullseye"></i></div>
-                <div class="m-title">EfficientNet</div>
-                <div class="m-sub">High Precision</div>
-              </div>
-              <div class="model-opt-card" data-model="resnet50">
-                <div class="m-icon"><i class="fa-solid fa-layer-group"></i></div>
-                <div class="m-title">ResNet50</div>
-                <div class="m-sub">Academic Deep</div>
-              </div>
-            </div>
+    <!-- PAGE 1: HOME / LANDING PAGE -->
+    <main id="page-home" class="app-page active">
+      <section class="hero">
+        <div class="hero-content">
+          <div class="hero-pill">
+            <div class="pulse-dot"></div>
+            Guest-First Preliminary Screening · Instant AI Analysis
+          </div>
+          <h1 class="hero-title">
+            NailVision AI<br />
+            <span class="text-gradient">AI-Powered Preliminary Nail Health Screening</span>
+          </h1>
+          <p class="hero-desc">
+            Upload or capture a clear photo of your fingernail to receive an immediate AI-based preliminary screening result, visible characteristics analysis, prevention tips, and recommendations. No registration required to scan.
+          </p>
+          
+          <div class="hero-actions">
+            <a href="#/scan" class="btn-hero-cta">
+              <i class="fa-solid fa-camera"></i> SCAN MY NAIL
+            </a>
+            <a href="#/diseases" class="btn-glass">
+              <i class="fa-solid fa-book-medical"></i> Browse Pathologies
+            </a>
           </div>
 
-          <!-- Upload Dropzone -->
-          <div class="panel-card">
-            <div class="drop-zone" id="drop-zone">
-              <input type="file" id="file-input" accept="image/*" hidden />
-              <div class="upload-icon-wrapper">
-                <i class="fa-solid fa-cloud-arrow-up"></i>
-              </div>
-              <div class="up-main">Drag & Drop Nail Image</div>
-              <div class="up-sub">or <span class="up-link" id="browse-btn">browse file from device</span></div>
-              <div class="up-hint">Supports JPEG, PNG, WEBP · Max 10MB</div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-num">3,835</span>
+              <span class="stat-lbl">Dataset Images</span>
+            </div>
+            <div class="stat-sep"></div>
+            <div class="stat-item">
+              <span class="stat-num">96.8%</span>
+              <span class="stat-lbl">Top Model Accuracy</span>
+            </div>
+            <div class="stat-sep"></div>
+            <div class="stat-item">
+              <span class="stat-num">6</span>
+              <span class="stat-lbl">Pathology Classes</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="holo-card">
+            <div class="radar-sweep"></div>
+            <div class="scan-beam"></div>
+            
+            <div class="nail-graphic">
+              <svg viewBox="0 0 160 180" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:140px;height:160px;">
+                <path d="M40 50 C40 20, 120 20, 120 50 L120 170 L40 170 Z" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.15)" stroke-width="2"/>
+                <path d="M52 45 C52 28, 108 28, 108 45 L108 105 C108 115, 52 115, 52 105 Z" fill="url(#nailHolo)" stroke="var(--primary-teal)" stroke-width="2"/>
+                <circle cx="80" cy="70" r="25" stroke="var(--accent-cyan)" stroke-width="1.5" stroke-dasharray="4 2"/>
+                <circle cx="80" cy="70" r="4" fill="var(--primary-teal)"/>
+                <defs>
+                  <linearGradient id="nailHolo" x1="52" y1="28" x2="108" y2="115" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="rgba(0, 245, 160, 0.25)"/>
+                    <stop offset="1" stop-color="rgba(99, 102, 241, 0.15)"/>
+                  </linearGradient>
+                </defs>
+              </svg>
             </div>
 
-            <!-- Preview Frame -->
-            <div class="preview-box" id="preview-box">
-              <div class="preview-img-frame">
-                <img id="preview-img" src="" alt="Selected nail image" />
-                <div class="preview-bar">
-                  <span style="font-size:0.8rem;color:#FFF;" id="file-name-txt">nail_sample.jpg</span>
-                  <button class="btn-remove-img" id="btn-remove-img" title="Remove image">
-                    <i class="fa-solid fa-xmark"></i>
-                  </button>
+            <div class="floating-badge badge-top">
+              <i class="fa-solid fa-circle-check" style="color:var(--primary-teal)"></i>
+              <span>Guest-First Active</span>
+            </div>
+            <div class="floating-badge badge-bottom">
+              <i class="fa-solid fa-shield-halved" style="color:var(--accent-cyan)"></i>
+              <span>Educational Tool</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WHAT IS NAILVISION AI -->
+      <section class="about-sec">
+        <div class="container">
+          <div class="about-grid">
+            <div class="about-card">
+              <div class="pill-tag"><i class="fa-solid fa-lightbulb"></i> Educational Overview</div>
+              <h2 class="sec-title">What is NailVision AI?</h2>
+              <p class="about-p">
+                <strong>NailVision AI</strong> uses computer vision and machine learning algorithms to analyze visible characteristics of fingernail images (such as color spectrum variations, surface texture roughness, and geometric curvature) and provide a <em>preliminary screening result</em>.
+              </p>
+              <div class="notice-box-light">
+                <i class="fa-solid fa-circle-info"></i>
+                <div>
+                  <strong>Non-Medical Disclaimer:</strong> NailVision AI is designed solely for educational awareness and preliminary health screening. It does <strong>not</strong> provide a medical diagnosis and cannot replace evaluation by a qualified healthcare professional or dermatologist.
                 </div>
+              </div>
+            </div>
+            <div class="features-list-card">
+              <h3>Key Features</h3>
+              <ul class="feat-check-list">
+                <li><i class="fa-solid fa-check"></i> <strong>No Login Required:</strong> Instant scanning for all visitors.</li>
+                <li><i class="fa-solid fa-check"></i> <strong>Computer Vision Pipeline:</strong> HSV color, Sobel texture, & convexity analysis.</li>
+                <li><i class="fa-solid fa-check"></i> <strong>Automated Quality Check:</strong> Detects non-nail or blurry photos.</li>
+                <li><i class="fa-solid fa-check"></i> <strong>Actionable Guidance:</strong> Why this result, possible causes & prevention.</li>
+                <li><i class="fa-solid fa-check"></i> <strong>Printable PDF Report:</strong> Generate clean screening reports instantly.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section class="workflow-sec">
+        <div class="container">
+          <div class="section-head">
+            <div class="pill-tag"><i class="fa-solid fa-route"></i> Simple Process</div>
+            <h2 class="sec-title">How It Works</h2>
+            <p class="sec-sub">Get your preliminary nail screening result in 4 simple steps</p>
+          </div>
+
+          <div class="workflow-grid">
+            <div class="w-card">
+              <div class="w-num">01</div>
+              <div class="w-icon"><i class="fa-solid fa-camera"></i></div>
+              <h3>Capture / Upload</h3>
+              <p>Take a clear photo with your device camera or upload an existing nail photo.</p>
+            </div>
+            <div class="w-card">
+              <div class="w-num">02</div>
+              <div class="w-icon"><i class="fa-solid fa-microscope"></i></div>
+              <h3>AI Analysis</h3>
+              <p>Computer vision checks lighting, skin coverage, texture patterns, and color ratios.</p>
+            </div>
+            <div class="w-card">
+              <div class="w-num">03</div>
+              <div class="w-icon"><i class="fa-solid fa-square-poll-vertical"></i></div>
+              <h3>Preliminary Result</h3>
+              <p>Receive an AI prediction result with confidence score and severity category.</p>
+            </div>
+            <div class="w-card">
+              <div class="w-num">04</div>
+              <div class="w-icon"><i class="fa-solid fa-hand-holding-medical"></i></div>
+              <h3>Prevention & Next Steps</h3>
+              <p>Review visible features, possible causes, care tips, and professional recommendations.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- IMPORTANT DISCLAIMER BANNER -->
+      <section class="disclaimer-sec">
+        <div class="container">
+          <div class="disclaimer-box">
+            <div class="disc-header">
+              <i class="fa-solid fa-shield-cat"></i>
+              <h3>Important Disclaimer</h3>
+            </div>
+            <p class="disc-p">
+              NailVision AI is intended for preliminary screening and educational purposes only. It does not provide a medical diagnosis and should not replace evaluation by a qualified healthcare professional.
+            </p>
+            <p class="disc-p">
+              The model has not been validated using real-world smartphone images under different lighting conditions, camera qualities, or skin tones.
+            </p>
+            <p class="disc-p">
+              The labels used to train/evaluate the model have not been clinically verified by dermatologists.
+            </p>
+            <p class="disc-p strong-disc">
+              AI predictions may be inaccurate. If you have persistent, worsening, painful, or concerning nail changes, consult a qualified healthcare professional.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- PAGE 2: SCAN MY NAIL PAGE -->
+    <main id="page-scan" class="app-page">
+      <div class="page-banner">
+        <div class="container">
+          <div class="pill-tag"><i class="fa-solid fa-bolt"></i> Interactive Screening</div>
+          <h1 class="page-title">Scan My Nail</h1>
+          <p class="page-sub">Capture a photo or upload an image below to receive instant AI preliminary screening</p>
+        </div>
+      </div>
+
+      <div class="container">
+        <!-- Photo Quality Guidance Card -->
+        <div class="photo-guide-card">
+          <div class="guide-header">
+            <i class="fa-solid fa-camera-retro"></i>
+            <div>
+              <h3>HELP ME TAKE A GOOD PICTURE</h3>
+              <p>Clear images help improve the quality of AI analysis.</p>
+            </div>
+          </div>
+          <div class="guide-cols">
+            <div class="guide-good">
+              <div class="g-title"><i class="fa-solid fa-circle-check"></i> GOOD:</div>
+              <ul>
+                <li>✅ Clean nail without polish</li>
+                <li>✅ Good, bright lighting</li>
+                <li>✅ Simple, neutral background</li>
+                <li>✅ Single nail clearly visible & focused</li>
+              </ul>
+            </div>
+            <div class="guide-bad">
+              <div class="g-title"><i class="fa-solid fa-circle-xmark"></i> AVOID:</div>
+              <ul>
+                <li>❌ Blurry or out-of-focus image</li>
+                <li>❌ Dark shadows or dim lighting</li>
+                <li>❌ Colored nail polish or artificial nails</li>
+                <li>❌ Multiple fingers or hidden nail edge</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="detect-grid">
+          <!-- Controls & Upload -->
+          <div class="detect-left-panel">
+            <div class="panel-card">
+              <div class="card-title-sm">
+                <i class="fa-solid fa-sliders" style="color:var(--primary-teal)"></i>
+                Choose Image Source
+              </div>
+              <div class="source-selector">
+                <button class="source-btn active" id="btn-src-upload">
+                  <i class="fa-solid fa-upload"></i> UPLOAD IMAGE
+                </button>
+                <button class="source-btn" id="btn-src-camera">
+                  <i class="fa-solid fa-camera"></i> TAKE A PHOTO
+                </button>
+              </div>
+
+              <div class="model-select-wrapper">
+                <label for="model-select"><i class="fa-solid fa-microchip"></i> AI Model Profile:</label>
+                <select id="model-select" class="custom-select">
+                  <option value="mobilenetv3" selected>MobileNetV3 (Fast & Responsive - 94.2%)</option>
+                  <option value="efficientnetb0">EfficientNetB0 (High Precision - 96.8%)</option>
+                  <option value="resnet50">ResNet50 (Deep Feature Extractor - 95.1%)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Upload Zone -->
+            <div class="panel-card" id="upload-panel-card">
+              <div class="drop-zone" id="drop-zone">
+                <input type="file" id="file-input" accept="image/jpeg,image/jpg,image/png,image/webp" hidden />
+                <div class="upload-icon-wrapper">
+                  <i class="fa-solid fa-cloud-arrow-up"></i>
+                </div>
+                <div class="up-main">Drag & Drop Nail Image</div>
+                <div class="up-sub">or <span class="up-link" id="browse-btn">browse file from device</span></div>
+                <div class="up-hint">Supports JPG, JPEG, PNG, WEBP · Example: <code>thumb.jpg</code></div>
+              </div>
+
+              <div class="preview-box" id="preview-box">
+                <div class="preview-img-frame">
+                  <img id="preview-img" src="" alt="Selected nail photo" />
+                  <div class="preview-bar">
+                    <span style="font-size:0.85rem;color:#FFF;" id="file-name-txt">nail_sample.jpg</span>
+                    <button class="btn-remove-img" id="btn-remove-img" title="Remove image">
+                      <i class="fa-solid fa-xmark"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Camera View -->
+            <div class="panel-card" id="camera-panel-card" style="display:none;">
+              <div class="camera-feed-box">
+                <video id="camera-video" autoplay playsinline muted></video>
+                <canvas id="camera-canvas" style="display:none;"></canvas>
+                <div class="camera-overlay-reticle">
+                  <div class="reticle-box"></div>
+                  <span>Center nail within frame</span>
+                </div>
+              </div>
+              <div class="camera-controls">
+                <button class="btn-secondary-sm" id="btn-switch-cam"><i class="fa-solid fa-camera-rotate"></i> Flip Camera</button>
+                <button class="btn-teal" id="btn-capture-photo"><i class="fa-solid fa-circle-dot"></i> CAPTURE PHOTO</button>
               </div>
             </div>
 
             <button class="analyze-action-btn" id="analyze-btn" disabled>
               <i class="fa-solid fa-microscope"></i>
-              <span id="btn-text">Execute Classification</span>
+              <span id="btn-text">RUN AI PREDICTION</span>
             </button>
           </div>
 
+          <!-- Processing & Right Status -->
+          <div class="detect-right-panel">
+            <div class="results-empty-box" id="results-empty">
+              <div class="empty-graphic">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+              </div>
+              <h3>Ready for Screening</h3>
+              <p>Upload a fingernail photo or capture one using your camera, then click 'RUN AI PREDICTION'.</p>
+            </div>
+
+            <div class="validation-error-box" id="validation-error-box" style="display:none;">
+              <div class="val-error-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+              <h3 id="val-error-title">We couldn't get a clear enough view of the nail</h3>
+              <p id="val-error-msg">The image does not contain human finger/nail skin features or is too blurry.</p>
+              <div class="val-error-actions">
+                <button class="btn-teal-sm" id="btn-retake-photo"><i class="fa-solid fa-camera"></i> RETAKE PHOTO</button>
+                <button class="btn-glass-sm" id="btn-upload-another"><i class="fa-solid fa-upload"></i> UPLOAD ANOTHER IMAGE</button>
+              </div>
+            </div>
+
+            <!-- Loader Screen -->
+            <div class="results-loader-box" id="results-loader" style="display:none;">
+              <div class="scanner-spinner">
+                <div class="spin-ring"></div>
+                <div class="spin-ring ring-b"></div>
+                <div class="spin-ring ring-c"></div>
+              </div>
+              <div class="loader-steps">
+                <div class="l-step active" id="l-step-1">
+                  <div class="l-step-dot"></div>
+                  <span>Analyzing nail...</span>
+                </div>
+                <div class="l-step" id="l-step-2">
+                  <div class="l-step-dot"></div>
+                  <span>Detecting texture...</span>
+                </div>
+                <div class="l-step" id="l-step-3">
+                  <div class="l-step-dot"></div>
+                  <span>Checking discoloration...</span>
+                </div>
+                <div class="l-step" id="l-step-4">
+                  <div class="l-step-dot"></div>
+                  <span>Examining visible characteristics...</span>
+                </div>
+                <div class="l-step" id="l-step-5">
+                  <div class="l-step-dot"></div>
+                  <span>Almost done...</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- PAGE 3: PREDICTION RESULT PAGE -->
+    <main id="page-result" class="app-page">
+      <div class="page-banner">
+        <div class="container">
+          <div class="pill-tag"><i class="fa-solid fa-square-poll-vertical"></i> Clinical Analysis</div>
+          <h1 class="page-title">AI Prediction Result</h1>
+          <p class="page-sub">Review your preliminary AI screening results, visible features, causes, and care guidance below</p>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="results-output-panel" id="results-output">
+          <!-- Primary Summary Card -->
+          <div class="diag-summary-card">
+            <div class="diag-top-row">
+              <div class="diag-icon-wrap" id="res-icon">🧪</div>
+              <div class="diag-title-area">
+                <div class="diag-lbl">AI Screening Result</div>
+                <div class="diag-name" id="res-name">Possible Condition</div>
+              </div>
+              <div class="diag-score-box">
+                <div class="score-val" id="res-score">0.0%</div>
+                <div class="score-lbl">Confidence</div>
+              </div>
+            </div>
+
+            <div class="diag-badges-row">
+              <div class="tag-badge" id="res-sev-badge">Severity: <span id="res-sev">Normal</span></div>
+              <div class="tag-badge status-badge" id="res-status-badge">Status: <span id="res-status">Screened</span></div>
+              <div class="tag-badge" id="res-model-badge"><i class="fa-solid fa-cpu"></i> <span id="res-model-name">MobileNetV3</span></div>
+              <div class="tag-badge" id="res-time-badge"><i class="fa-solid fa-stopwatch"></i> <span id="res-time">8ms</span></div>
+            </div>
+          </div>
+
+          <!-- WHY THIS RESULT? -->
+          <div class="result-detail-card">
+            <div class="card-title-sm">
+              <i class="fa-solid fa-magnifying-glass-chart" style="color:var(--primary-teal)"></i>
+              WHY THIS RESULT?
+            </div>
+            <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:10px;">
+              Computer vision feature extraction detected the following visible characteristics:
+            </p>
+            <ul class="feature-tags-list" id="res-features-list"></ul>
+          </div>
+
+          <!-- POSSIBLE CAUSES -->
+          <div class="result-detail-card">
+            <div class="card-title-sm">
+              <i class="fa-solid fa-network-wired" style="color:var(--accent-cyan)"></i>
+              POSSIBLE CAUSES
+            </div>
+            <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:8px;">
+              Possible contributing factors (not confirmed causes):
+            </p>
+            <ul class="causes-bullet-list" id="res-causes-list"></ul>
+          </div>
+
+          <!-- PREVENTION & CARE -->
+          <div class="result-detail-card">
+            <div class="card-title-sm">
+              <i class="fa-solid fa-shield-heart" style="color:var(--primary-teal)"></i>
+              PREVENTION & CARE TIPS
+            </div>
+            <ul class="prevention-check-list" id="res-prevention-list"></ul>
+          </div>
+
+          <!-- SHOULD YOU WORRY? & RECOMMENDATION -->
+          <div class="worry-reassurance-card">
+            <div class="worry-head">
+              <i class="fa-solid fa-heart-pulse"></i>
+              <h3>SHOULD YOU WORRY?</h3>
+            </div>
+            <p class="worry-body" id="res-worry-txt">
+              This result is not a confirmed diagnosis. If the nail changes persist, worsen, or cause discomfort, consider consulting a qualified healthcare professional.
+            </p>
+            <div class="rec-highlight-box">
+              <strong>RECOMMENDATION:</strong> <span id="res-recommendation-txt">This may require professional evaluation by a dermatologist.</span>
+            </div>
+          </div>
+
+          <!-- Probability Breakdown Chart -->
+          <div class="chart-card">
+            <div class="card-title-sm">
+              <i class="fa-solid fa-chart-column" style="color:var(--primary-teal)"></i>
+              Probability Breakdown (6 Supported Classes)
+            </div>
+            <div class="chart-bars-container" id="chart-bars-container"></div>
+          </div>
+
+          <!-- Result Actions -->
+          <div class="result-actions-row">
+            <button class="btn-teal-sm" id="btn-save-result">
+              <i class="fa-solid fa-bookmark"></i> SAVE RESULT
+            </button>
+            <button class="btn-glass-sm" id="btn-pdf-report">
+              <i class="fa-solid fa-file-pdf"></i> GENERATE PDF REPORT
+            </button>
+            <a href="#/scan" class="btn-outline-sm" id="btn-reset-scan">
+              <i class="fa-solid fa-rotate-left"></i> SCAN AGAIN
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- PAGE 4: SUPPORTED DISEASES PAGE -->
+    <main id="page-diseases" class="app-page">
+      <div class="page-banner">
+        <div class="container">
+          <div class="pill-tag"><i class="fa-solid fa-database"></i> Supported Categories</div>
+          <h1 class="page-title">Supported Diseases</h1>
+          <p class="page-sub">The current NailVision AI model classifies images across these 6 distinct nail condition categories</p>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="diseases-grid" id="diseases-grid"></div>
+      </div>
+    </main>
+
+    <!-- PAGE 5: ACCURACY & MODEL INFO PAGE -->
+    <main id="page-accuracy" class="app-page">
+      <div class="page-banner">
+        <div class="container">
+          <div class="pill-tag"><i class="fa-solid fa-bullseye"></i> AI Model Performance</div>
+          <h1 class="page-title">Accuracy & Model Information</h1>
+          <p class="page-sub">Evaluated across transfer learning neural architectures trained on 3,835 annotated images</p>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="models-grid">
+          <div class="m-compare-card recommended">
+            <div class="rec-badge">Default</div>
+            <div class="m-compare-icon"><i class="fa-solid fa-bolt"></i></div>
+            <h3>MobileNetV3</h3>
+            <p class="m-compare-desc">Lightweight depthwise separable convolutions optimized for fast mobile & web browser inference.</p>
+            <div class="m-metrics">
+              <div class="m-metric-row">
+                <span class="m-metric-lbl">Accuracy: 94.2%</span>
+                <div class="m-metric-track"><div class="m-metric-fill" style="width:94.2%"></div></div>
+              </div>
+              <div class="m-metric-row">
+                <span class="m-metric-lbl">Inference Speed: ~8ms</span>
+                <div class="m-metric-track"><div class="m-metric-fill" style="width:95%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="m-compare-card">
+            <div class="m-compare-icon"><i class="fa-solid fa-bullseye"></i></div>
+            <h3>EfficientNetB0</h3>
+            <p class="m-compare-desc">Compound scaling of network width, depth, and resolution yielding highest top-1 classification precision.</p>
+            <div class="m-metrics">
+              <div class="m-metric-row">
+                <span class="m-metric-lbl">Accuracy: 96.8%</span>
+                <div class="m-metric-track"><div class="m-metric-fill" style="width:96.8%"></div></div>
+              </div>
+              <div class="m-metric-row">
+                <span class="m-metric-lbl">Inference Speed: ~14ms</span>
+                <div class="m-metric-track"><div class="m-metric-fill" style="width:80%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="m-compare-card">
+            <div class="m-compare-icon"><i class="fa-solid fa-layer-group"></i></div>
+            <h3>ResNet50</h3>
+            <p class="m-compare-desc">50-layer deep residual network preventing gradient vanishing across intricate medical features.</p>
+            <div class="m-metrics">
+              <div class="m-metric-row">
+                <span class="m-metric-lbl">Accuracy: 95.1%</span>
+                <div class="m-metric-track"><div class="m-metric-fill" style="width:95.1%"></div></div>
+              </div>
+              <div class="m-metric-row">
+                <span class="m-metric-lbl">Inference Speed: ~22ms</span>
+                <div class="m-metric-track"><div class="m-metric-fill" style="width:65%"></div></div>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <!-- RIGHT: Results & Analytics -->
-        <div class="detect-right-panel">
-
-          <!-- Empty State -->
-          <div class="results-empty-box" id="results-empty">
-            <div class="empty-graphic">
-              <i class="fa-solid fa-chart-pie"></i>
-            </div>
-            <h3>Awaiting Input Image</h3>
-            <p>Upload a fingernail photo and press 'Execute Classification' to inspect results.</p>
+        <div class="realworld-note-box">
+          <i class="fa-solid fa-triangle-exclamation" style="color:var(--accent-gold);font-size:1.4rem;"></i>
+          <div>
+            <strong>Real-World Performance Note:</strong> Dataset benchmark accuracy is evaluated on controlled dataset images. Real-world smartphone performance may differ based on ambient lighting conditions, camera sensor quality, finger focus distance, and skin tone variations.
           </div>
+        </div>
+      </div>
+    </main>
 
-          <!-- Loading State -->
-          <div class="results-loader-box" id="results-loader">
-            <div class="scanner-spinner">
-              <div class="spin-ring"></div>
-              <div class="spin-ring ring-b"></div>
-              <div class="spin-ring ring-c"></div>
-            </div>
-            <div class="loader-steps">
-              <div class="l-step active" id="l-step-1">
-                <div class="l-step-dot"></div>
-                <span>Image Resizing (224×224) & Normalization...</span>
-              </div>
-              <div class="l-step" id="l-step-2">
-                <div class="l-step-dot"></div>
-                <span>Extracting Feature Maps via ConvNet...</span>
-              </div>
-              <div class="l-step" id="l-step-3">
-                <div class="l-step-dot"></div>
-                <span>Running Dense Classification Layer...</span>
-              </div>
+    <!-- PAGE 6: HELP & FAQS PAGE -->
+    <main id="page-help" class="app-page">
+      <div class="page-banner">
+        <div class="container">
+          <div class="pill-tag"><i class="fa-solid fa-circle-question"></i> FAQs & Guidance</div>
+          <h1 class="page-title">Help & FAQs</h1>
+          <p class="page-sub">Learn how to capture good photos, interpret confidence scores, and use NailVision AI features</p>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="faq-accordion">
+          <div class="faq-item">
+            <div class="faq-q"><i class="fa-solid fa-camera"></i> How do I take a good nail photo?</div>
+            <div class="faq-a">
+              Ensure bright, natural lighting. Clean the nail and remove any polish. Hold the camera 10–15 cm away, focused sharply on a single fingernail against a plain background.
             </div>
           </div>
-
-          <!-- Results Output -->
-          <div class="results-output-panel" id="results-output">
-            <!-- Primary Card -->
-            <div class="diag-summary-card">
-              <div class="diag-top-row">
-                <div class="diag-icon-wrap" id="res-icon">🧪</div>
-                <div class="diag-title-area">
-                  <div class="diag-lbl">Primary AI Finding</div>
-                  <div class="diag-name" id="res-name">—</div>
-                </div>
-                <div class="diag-score-box">
-                  <div class="score-val" id="res-score">—%</div>
-                  <div class="score-lbl">Probability</div>
-                </div>
-              </div>
-              <div class="diag-badges-row">
-                <div class="tag-badge" id="res-model-badge"><i class="fa-solid fa-cpu"></i> <span id="res-model-name">MobileNetV3</span></div>
-                <div class="tag-badge" id="res-time-badge"><i class="fa-solid fa-stopwatch"></i> <span id="res-time">8ms</span></div>
-                <div class="tag-badge sev-warning" id="res-sev-badge"><span id="res-sev">Normal</span></div>
-              </div>
-              <div class="diag-desc" id="res-desc">—</div>
+          <div class="faq-item">
+            <div class="faq-q"><i class="fa-solid fa-file-image"></i> What image formats are supported?</div>
+            <div class="faq-a">
+              NailVision AI supports common image formats: JPG, JPEG, PNG, and WEBP files up to 10MB.
             </div>
-
-            <!-- Probability Distribution Chart -->
-            <div class="chart-card">
-              <div class="card-title-sm">
-                <i class="fa-solid fa-chart-column" style="color:var(--primary-teal)"></i>
-                Confidence Distribution (6 Classes)
-              </div>
-              <div class="chart-bars-container" id="chart-bars-container">
-                <!-- Injected via JavaScript -->
-              </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q"><i class="fa-solid fa-brain"></i> How does AI prediction work?</div>
+            <div class="faq-a">
+              The image is preprocessed with OpenCV to validate skin tone and structure. A convolutional deep learning model (e.g. MobileNetV3) then analyzes color distributions, edge roughness, and geometric curvature to compute a confidence score across 6 target classes.
             </div>
-
-            <!-- Recommendations -->
-            <div class="rec-card">
-              <div class="card-title-sm">
-                <i class="fa-solid fa-notes-medical" style="color:var(--primary-teal)"></i>
-                Recommended Next Steps
-              </div>
-              <ul class="rec-list" id="rec-list">
-                <!-- Injected via JavaScript -->
-              </ul>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q"><i class="fa-solid fa-percent"></i> What do confidence and severity mean?</div>
+            <div class="faq-a">
+              <strong>Confidence Score</strong> indicates the mathematical probability generated by the AI model based on visual patterns. <strong>Severity Level</strong> categorizes the condition's typical triage priority (Normal, Circulatory Review, Dermatological Review, Medical Consultation, URGENT Evaluation).
             </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q"><i class="fa-solid fa-floppy-disk"></i> How do I save a scan or generate a PDF?</div>
+            <div class="faq-a">
+              After receiving your prediction result, click <strong>GENERATE PDF REPORT</strong> to download or print a formatted document. Click <strong>SAVE RESULT</strong> to store it in your scan history (requires account login).
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
 
-            <button class="reset-analysis-btn" id="reset-analysis-btn">
-              <i class="fa-solid fa-rotate-left"></i> Run Another Diagnostic
+    <!-- PAGE 7: FEEDBACK PAGE -->
+    <main id="page-feedback" class="app-page">
+      <div class="page-banner">
+        <div class="container">
+          <div class="pill-tag"><i class="fa-solid fa-heart"></i> Your Opinion</div>
+          <h1 class="page-title">User Feedback</h1>
+          <p class="page-sub">Help us improve NailVision AI by providing your rating and comments below</p>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="feedback-card">
+          <div class="star-rating" id="star-rating">
+            <i class="fa-solid fa-star star-btn" data-val="1"></i>
+            <i class="fa-solid fa-star star-btn" data-val="2"></i>
+            <i class="fa-solid fa-star star-btn" data-val="3"></i>
+            <i class="fa-solid fa-star star-btn" data-val="4"></i>
+            <i class="fa-solid fa-star star-btn" data-val="5"></i>
+          </div>
+
+          <div class="feedback-input-wrap">
+            <textarea id="feedback-txt" placeholder="Tell us what you think or suggest improvements..."></textarea>
+            <button class="btn-teal" id="btn-submit-feedback">
+              <i class="fa-solid fa-paper-plane"></i> SUBMIT FEEDBACK
             </button>
           </div>
-
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ PATHOLOGY INDEX SECTION ============ -->
-  <section class="diseases-sec" id="diseases">
-    <div class="container">
-      <div class="section-head">
-        <div class="pill-tag"><i class="fa-solid fa-database"></i> Kaggle Dataset Pathologies</div>
-        <h2 class="sec-title">Detectable Diseases Index</h2>
-        <p class="sec-sub">Trained across 3,835 annotated nail images categorized into 6 distinct clinical classes</p>
-      </div>
-
-      <div class="diseases-grid" id="diseases-grid">
-        <!-- Rendered by app.js -->
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ WORKFLOW PIPELINE SECTION ============ -->
-  <section class="workflow-sec" id="workflow">
-    <div class="container">
-      <div class="section-head">
-        <div class="pill-tag"><i class="fa-solid fa-network-wired"></i> Architecture</div>
-        <h2 class="sec-title">Diagnostic Pipeline Workflow</h2>
-        <p class="sec-sub">From digital capture to deep learning inference & clinical output</p>
-      </div>
-
-      <div class="workflow-grid">
-        <div class="w-card">
-          <div class="w-num">01</div>
-          <div class="w-icon"><i class="fa-solid fa-camera"></i></div>
-          <h3>Image Capture</h3>
-          <p>High-resolution fingernail photograph uploaded via client web interface.</p>
-        </div>
-        <div class="w-card">
-          <div class="w-num">02</div>
-          <div class="w-icon"><i class="fa-solid fa-crop-simple"></i></div>
-          <h3>OpenCV Preprocessing</h3>
-          <p>Image cropped, resized to 224x224, normalized across RGB channels.</p>
-        </div>
-        <div class="w-card">
-          <div class="w-num">03</div>
-          <div class="w-icon"><i class="fa-solid fa-brain"></i></div>
-          <h3>Model Feature Extractor</h3>
-          <p>Convolutional layers extract spatial textures, color shifts & geometric anomalies.</p>
-        </div>
-        <div class="w-card">
-          <div class="w-num">04</div>
-          <div class="w-icon"><i class="fa-solid fa-square-poll-vertical"></i></div>
-          <h3>Softmax Classifier</h3>
-          <p>Dense Softmax layer generates probability distribution for all 6 target classes.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ MODEL ARCHITECTURE SECTION ============ -->
-  <section class="models-sec" id="models">
-    <div class="container">
-      <div class="section-head">
-        <div class="pill-tag"><i class="fa-solid fa-microchip"></i> Neural Networks</div>
-        <h2 class="sec-title">Deep Learning Models</h2>
-        <p class="sec-sub">Three transfer learning architectures trained with TensorFlow/Keras</p>
-      </div>
-
-      <div class="models-grid">
-        <div class="m-compare-card recommended">
-          <div class="rec-badge">Recommended</div>
-          <div class="m-compare-icon"><i class="fa-solid fa-bolt"></i></div>
-          <h3>MobileNetV3</h3>
-          <p class="m-compare-desc">Lightweight depthwise separable convolutions optimal for real-time browser & mobile deployment.</p>
-          <div class="m-metrics">
-            <div class="m-metric-row">
-              <span class="m-metric-lbl">Accuracy: 94.2%</span>
-              <div class="m-metric-track"><div class="m-metric-fill" style="width:88%"></div></div>
-            </div>
-            <div class="m-metric-row">
-              <span class="m-metric-lbl">Inference Speed: ~8ms</span>
-              <div class="m-metric-track"><div class="m-metric-fill" style="width:96%"></div></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="m-compare-card">
-          <div class="m-compare-icon"><i class="fa-solid fa-bullseye"></i></div>
-          <h3>EfficientNetB0</h3>
-          <p class="m-compare-desc">Compound scaling of depth, width, and resolution yielding state-of-the-art precision.</p>
-          <div class="m-metrics">
-            <div class="m-metric-row">
-              <span class="m-metric-lbl">Accuracy: 96.8%</span>
-              <div class="m-metric-track"><div class="m-metric-fill" style="width:97%"></div></div>
-            </div>
-            <div class="m-metric-row">
-              <span class="m-metric-lbl">Inference Speed: ~14ms</span>
-              <div class="m-metric-track"><div class="m-metric-fill" style="width:78%"></div></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="m-compare-card">
-          <div class="m-compare-icon"><i class="fa-solid fa-layer-group"></i></div>
-          <h3>ResNet50</h3>
-          <p class="m-compare-desc">Deep 50-layer residual network preventing gradient vanishing in complex medical imagery.</p>
-          <div class="m-metrics">
-            <div class="m-metric-row">
-              <span class="m-metric-lbl">Accuracy: 95.1%</span>
-              <div class="m-metric-track"><div class="m-metric-fill" style="width:92%"></div></div>
-            </div>
-            <div class="m-metric-row">
-              <span class="m-metric-lbl">Inference Speed: ~22ms</span>
-              <div class="m-metric-track"><div class="m-metric-fill" style="width:60%"></div></div>
-            </div>
+          <div id="feedback-msg" class="feedback-success-msg" style="display:none;">
+            <i class="fa-solid fa-circle-check"></i> Thank you! Your feedback has been received.
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </main>
+
+    <!-- PAGE 8: SCAN HISTORY PAGE -->
+    <main id="page-history" class="app-page">
+      <div class="page-banner">
+        <div class="container">
+          <div class="pill-tag"><i class="fa-solid fa-clock-rotate-left"></i> Saved Scans</div>
+          <h1 class="page-title">Scan History</h1>
+          <p class="page-sub">Track your previous nail scans and review past preliminary screening reports</p>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="history-guest-notice" id="history-guest-notice" style="display:none;">
+          <i class="fa-solid fa-lock" style="font-size:2rem;color:var(--accent-gold);margin-bottom:12px;"></i>
+          <h3>Create an account to save and track your scans</h3>
+          <p>Sign in or register to keep a full scan history and compare progress over time.</p>
+          <div style="margin-top:15px;display:flex;gap:12px;justify-content:center;">
+            <a href="#/login" class="btn-teal-sm"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+            <a href="#/register" class="btn-glass-sm"><i class="fa-solid fa-user-plus"></i> Register</a>
+          </div>
+        </div>
+
+        <div class="history-grid" id="history-grid"></div>
+      </div>
+    </main>
+
+    <!-- PAGE 9: COMPARE PROGRESS PAGE -->
+    <main id="page-compare" class="app-page">
+      <div class="page-banner">
+        <div class="container">
+          <div class="pill-tag"><i class="fa-solid fa-code-compare"></i> Visual Tracker</div>
+          <h1 class="page-title">Compare Progress</h1>
+          <p class="page-sub">Compare previous and current scans side-by-side to monitor nail changes over time</p>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="compare-guest-notice" id="compare-guest-notice" style="display:none;">
+          <i class="fa-solid fa-layer-group" style="font-size:2rem;color:var(--primary-teal);margin-bottom:12px;"></i>
+          <h3>Create an account to compare your scans</h3>
+          <p>Log in to select past scans and compare side-by-side progress over days or weeks.</p>
+          <div style="margin-top:15px;display:flex;gap:12px;justify-content:center;">
+            <a href="#/login" class="btn-teal-sm"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+            <a href="#/register" class="btn-glass-sm"><i class="fa-solid fa-user-plus"></i> Register</a>
+          </div>
+        </div>
+
+        <div class="compare-grid" id="compare-grid">
+          <div class="compare-card">
+            <div class="c-tag">BEFORE</div>
+            <div class="c-select-wrapper">
+              <label for="comp-select-prev">Previous Scan:</label>
+              <select id="comp-select-prev" class="custom-select-sm"></select>
+            </div>
+            <div class="c-img-wrap" id="c-prev-img-wrap">
+              <span class="c-placeholder">No scan selected</span>
+            </div>
+            <div class="c-meta" id="c-prev-meta">—</div>
+          </div>
+
+          <div class="compare-arrow">
+            <i class="fa-solid fa-arrow-right-long"></i>
+          </div>
+
+          <div class="compare-card">
+            <div class="c-tag current">CURRENT</div>
+            <div class="c-select-wrapper">
+              <label for="comp-select-curr">Latest Scan:</label>
+              <select id="comp-select-curr" class="custom-select-sm"></select>
+            </div>
+            <div class="c-img-wrap" id="c-curr-img-wrap">
+              <span class="c-placeholder">No scan selected</span>
+            </div>
+            <div class="c-meta" id="c-curr-meta">—</div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- PAGE 10: DEDICATED LOGIN PAGE -->
+    <main id="page-login" class="app-page">
+      <div class="auth-page-container">
+        <div class="auth-card-standalone">
+          <div class="auth-logo-header">
+            <div class="logo-badge"><i class="fa-solid fa-microscope"></i></div>
+            <h2>Login to NailVision AI</h2>
+            <p>Access your saved scan history, profile, and progress comparison.</p>
+          </div>
+
+          <form id="standalone-form-login">
+            <div class="form-group">
+              <label for="s-login-email"><i class="fa-solid fa-envelope"></i> Email Address</label>
+              <input type="email" id="s-login-email" required placeholder="you@example.com" />
+            </div>
+            <div class="form-group">
+              <label for="s-login-pwd"><i class="fa-solid fa-lock"></i> Password</label>
+              <input type="password" id="s-login-pwd" required placeholder="••••••••" />
+            </div>
+
+            <div class="form-error" id="s-login-error" style="display:none;"></div>
+
+            <button type="submit" class="btn-teal-full"><i class="fa-solid fa-right-to-bracket"></i> LOGIN</button>
+          </form>
+
+          <div class="auth-footer-links">
+            <span>Don't have an account? <a href="#/register">Register here</a></span>
+            <span style="margin-top:8px;display:block;"><a href="#/scan" style="color:var(--text-muted);">Continue scanning as Guest</a></span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- PAGE 11: DEDICATED REGISTER PAGE -->
+    <main id="page-register" class="app-page">
+      <div class="auth-page-container">
+        <div class="auth-card-standalone">
+          <div class="auth-logo-header">
+            <div class="logo-badge"><i class="fa-solid fa-user-plus"></i></div>
+            <h2>Create an Account</h2>
+            <p>Register to save scan results, track health history, and compare progress.</p>
+          </div>
+
+          <form id="standalone-form-register">
+            <div class="form-group">
+              <label for="s-reg-name"><i class="fa-solid fa-user"></i> Full Name</label>
+              <input type="text" id="s-reg-name" required placeholder="John Doe" />
+            </div>
+            <div class="form-group">
+              <label for="s-reg-email"><i class="fa-solid fa-envelope"></i> Email Address</label>
+              <input type="email" id="s-reg-email" required placeholder="you@example.com" />
+            </div>
+            <div class="form-group">
+              <label for="s-reg-pwd"><i class="fa-solid fa-lock"></i> Password</label>
+              <input type="password" id="s-reg-pwd" required minlength="6" placeholder="•••••••• (Min 6 chars)" />
+            </div>
+
+            <div class="form-error" id="s-reg-error" style="display:none;"></div>
+
+            <button type="submit" class="btn-teal-full"><i class="fa-solid fa-user-plus"></i> REGISTER ACCOUNT</button>
+          </form>
+
+          <div class="auth-footer-links">
+            <span>Already have an account? <a href="#/login">Login here</a></span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- PAGE 12: DEDICATED USER PROFILE PAGE -->
+    <main id="page-profile" class="app-page">
+      <div class="page-banner">
+        <div class="container">
+          <div class="pill-tag"><i class="fa-solid fa-id-card"></i> Account Dashboard</div>
+          <h1 class="page-title">My Profile</h1>
+          <p class="page-sub">Manage your account information and saved screening records</p>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="profile-card-full">
+          <div class="prof-header">
+            <div class="prof-avatar" id="prof-avatar-large">U</div>
+            <div class="prof-info">
+              <h2 id="prof-fullname">User Name</h2>
+              <span class="prof-email" id="prof-email">user@example.com</span>
+              <span class="prof-badge"><i class="fa-solid fa-shield-check"></i> Registered Account</span>
+            </div>
+          </div>
+
+          <div class="prof-stats-grid">
+            <div class="p-stat">
+              <span class="p-val" id="prof-scans-count">0</span>
+              <span class="p-lbl">Saved Scans</span>
+            </div>
+            <div class="p-stat">
+              <span class="p-val">Active</span>
+              <span class="p-lbl">Account Status</span>
+            </div>
+          </div>
+
+          <div class="prof-actions">
+            <a href="#/history" class="btn-teal-sm"><i class="fa-solid fa-clock-rotate-left"></i> View Saved History</a>
+            <a href="#/scan" class="btn-glass-sm"><i class="fa-solid fa-camera"></i> Start New Scan</a>
+            <button class="btn-outline-sm danger" id="btn-logout-profile"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- PAGE 13: DEDICATED ADMIN DASHBOARD PAGE -->
+    <main id="page-admin" class="app-page">
+      <div class="page-banner">
+        <div class="container">
+          <div class="pill-tag"><i class="fa-solid fa-chart-line"></i> Analytics & Dataset</div>
+          <h1 class="page-title">Admin Dashboard</h1>
+          <p class="page-sub">System metrics, user statistics, disease breakdown, and dataset configuration</p>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="admin-stats-grid">
+          <div class="a-stat-card">
+            <span class="a-val" id="adm-total-scans">0</span>
+            <span class="a-lbl">Total Scans Performed</span>
+          </div>
+          <div class="a-stat-card">
+            <span class="a-val" id="adm-total-users">0</span>
+            <span class="a-lbl">Registered Users</span>
+          </div>
+          <div class="a-stat-card">
+            <span class="a-val" id="adm-avg-rating">5.0 / 5</span>
+            <span class="a-lbl">Avg User Feedback</span>
+          </div>
+        </div>
+
+        <div class="admin-sections-grid">
+          <div class="admin-box">
+            <h3><i class="fa-solid fa-pie-chart"></i> Most Common Predictions</h3>
+            <ul class="admin-list" id="adm-disease-list"></ul>
+          </div>
+          <div class="admin-box">
+            <h3><i class="fa-solid fa-database"></i> Dataset & Model Info</h3>
+            <div id="adm-dataset-info" style="font-size:0.9rem;line-height:1.6;color:var(--text-secondary);"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+  </div>
 
   <!-- ============ FOOTER ============ -->
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a href="#home" class="nav-logo">
+          <a href="#/home" class="nav-logo">
             <div class="logo-badge"><i class="fa-solid fa-microscope"></i></div>
-            <span class="logo-text">DermaNail <span class="logo-highlight">AI</span></span>
+            <span class="logo-text">NailVision <span class="logo-highlight">AI</span></span>
           </a>
           <p class="footer-desc">
-            Computer vision platform for automated nail pathology classification trained on Kaggle dataset.
+            AI-powered preliminary nail health screening platform. Built with FastAPI, OpenCV, and deep learning transfer architectures.
           </p>
         </div>
         <div class="footer-col">
-          <h4>Navigation</h4>
-          <a href="#home">Home</a>
-          <a href="#detect">Diagnostic Hub</a>
-          <a href="#diseases">Pathology Index</a>
-          <a href="#workflow">Pipeline Workflow</a>
+          <h4>Pages</h4>
+          <a href="#/home">Home</a>
+          <a href="#/scan">Scan My Nail</a>
+          <a href="#/diseases">Supported Diseases</a>
+          <a href="#/accuracy">Accuracy</a>
         </div>
         <div class="footer-col">
-          <h4>Classes</h4>
-          <a href="#diseases">Healthy Nail</a>
-          <a href="#diseases">Blue Finger</a>
-          <a href="#diseases">Digital Clubbing</a>
-          <a href="#diseases">Nail Pitting</a>
+          <h4>Account</h4>
+          <a href="#/login">Login</a>
+          <a href="#/register">Register Account</a>
+          <a href="#/history">Scan History</a>
+          <a href="#/help">Help & FAQs</a>
         </div>
         <div class="footer-col">
-          <h4>Models & Data</h4>
-          <a href="https://www.kaggle.com/datasets/nikhilgurav21/nail-disease-detection-dataset" target="_blank">Kaggle Dataset</a>
-          <a href="#models">MobileNetV3</a>
-          <a href="#models">EfficientNetB0</a>
-          <a href="#models">ResNet50</a>
+          <h4>Models & Legal</h4>
+          <a href="#/accuracy">MobileNetV3 (94.2%)</a>
+          <a href="#/accuracy">EfficientNetB0 (96.8%)</a>
+          <a href="#/accuracy">ResNet50 (95.1%)</a>
+          <a href="#/home">Important Disclaimer</a>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2025 DermaNail AI · Powered by TensorFlow & OpenCV</span>
-        <span style="color:var(--text-muted)">⚠️ Educational & Research Demonstration Only</span>
+        <span>© 2025–2026 NailVision AI · All rights reserved</span>
+        <span style="color:var(--text-muted)">⚠️ Educational & Preliminary Screening Tool Only</span>
       </div>
     </div>
   </footer>
