@@ -160,6 +160,12 @@ let token = localStorage.getItem("nailvision_token") || null;
 let currentScanResultPayload = null;
 let selectedFeedbackRating = 5;
 
+// ============ ADMIN CREDENTIALS (hardcoded, protected) ============
+const ADMIN_EMAIL    = "nailvision@gmail.com";
+const ADMIN_PASSWORD = "nail@vision";
+const ADMIN_SESSION_KEY = "nailvision_admin_session";
+let isAdminLoggedIn = sessionStorage.getItem(ADMIN_SESSION_KEY) === "true";
+
 document.addEventListener("DOMContentLoaded", () => {
   initApp();
 });
@@ -174,6 +180,7 @@ function initApp() {
   setupActions();
   renderDiseasesGrid();
   setupFeedback();
+  setupAdminAuth();
 }
 
 // Session Check
@@ -280,6 +287,14 @@ function handleRouting() {
       // Allow viewing page with guest login notice
     } else {
       window.location.hash = "#/login";
+      return;
+    }
+  }
+
+  // Admin route guard — only admin session allowed
+  if (routeName === "admin") {
+    if (!isAdminLoggedIn) {
+      window.location.hash = "#/admin-login";
       return;
     }
   }
@@ -978,7 +993,16 @@ async function renderCompareProgress() {
 // Fetch Admin Stats
 async function fetchAdminStats() {
   try {
-    const res = await fetch("/api/admin/stats");
+    // Compute the same SHA-256 token as backend
+    const encoder = new TextEncoder();
+    const data = encoder.encode("nailvision@gmail.com:nail@vision");
+    const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    const adminToken = hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+
+    const res = await fetch("/api/admin/stats", {
+      headers: { "X-Admin-Token": adminToken }
+    });
     if (!res.ok) return;
     const data = await res.json();
 
@@ -1050,3 +1074,43 @@ function setupFeedback() {
     });
   }
 }
+
+// ============================================================
+// ADMIN AUTHENTICATION
+// ============================================================
+function setupAdminAuth() {
+  // Admin Login Form handler
+  const adminForm = document.getElementById("admin-login-form");
+  if (adminForm) {
+    adminForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const emailVal = document.getElementById("admin-email-input").value.trim();
+      const pwdVal   = document.getElementById("admin-pwd-input").value;
+      const errBox   = document.getElementById("admin-login-error");
+
+      if (emailVal === ADMIN_EMAIL && pwdVal === ADMIN_PASSWORD) {
+        // Grant admin session
+        isAdminLoggedIn = true;
+        sessionStorage.setItem(ADMIN_SESSION_KEY, "true");
+        errBox.style.display = "none";
+        adminForm.reset();
+        window.location.hash = "#/admin";
+      } else {
+        errBox.textContent = "❌ Invalid admin credentials. Access denied.";
+        errBox.style.display = "block";
+        document.getElementById("admin-pwd-input").value = "";
+      }
+    });
+  }
+
+  // Admin Logout button handler
+  const btnAdminLogout = document.getElementById("btn-admin-logout");
+  if (btnAdminLogout) {
+    btnAdminLogout.addEventListener("click", () => {
+      isAdminLoggedIn = false;
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      window.location.hash = "#/home";
+    });
+  }
+}
+

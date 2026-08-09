@@ -614,9 +614,15 @@ def submit_feedback(req: FeedbackRequest):
     conn.close()
     return {"success": True, "message": "Thank you for your feedback!"}
 
-# Admin Stats Endpoint
+# Admin credentials (backend-side verification)
+ADMIN_TOKEN = hashlib.sha256("nailvision@gmail.com:nail@vision".encode()).hexdigest()
+
+# Admin Stats Endpoint — requires X-Admin-Token header
 @app.get("/api/admin/stats")
-def get_admin_stats():
+def get_admin_stats(x_admin_token: Optional[str] = Header(default=None)):
+    if x_admin_token != ADMIN_TOKEN:
+        raise HTTPException(status_code=401, detail="Unauthorized: admin access only")
+
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
     
@@ -663,6 +669,7 @@ def get_admin_stats():
             "train_val_test_split": "70% Train / 15% Val / 15% Test"
         }
     }
+
 
 # Serve static frontend files
 app.mount("/", StaticFiles(directory=".", html=True), name="static")

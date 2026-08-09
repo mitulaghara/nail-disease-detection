@@ -907,13 +907,56 @@
       </div>
     </main>
 
+    <!-- PAGE 14: ADMIN LOGIN PAGE -->
+    <main id="page-admin-login" class="app-page">
+      <div class="auth-page-container">
+        <div class="auth-card-standalone admin-login-card">
+          <div class="auth-logo-header">
+            <div class="logo-badge" style="background:linear-gradient(135deg,#FF4D4D,#FF8C00);">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h2>Admin Access</h2>
+            <p>Restricted area — authorised personnel only</p>
+          </div>
+
+          <form id="admin-login-form">
+            <div class="form-group">
+              <label for="admin-email-input"><i class="fa-solid fa-envelope"></i> Admin Email</label>
+              <input type="email" id="admin-email-input" required placeholder="admin@example.com" autocomplete="off" />
+            </div>
+            <div class="form-group">
+              <label for="admin-pwd-input"><i class="fa-solid fa-lock"></i> Admin Password</label>
+              <input type="password" id="admin-pwd-input" required placeholder="••••••••" autocomplete="off" />
+            </div>
+
+            <div class="form-error" id="admin-login-error" style="display:none;"></div>
+
+            <button type="submit" class="btn-teal-full" style="background:linear-gradient(135deg,#FF4D4D,#FF8C00);color:#FFF;">
+              <i class="fa-solid fa-shield-halved"></i> ACCESS ADMIN PANEL
+            </button>
+          </form>
+
+          <div class="auth-footer-links">
+            <span><a href="#/home" style="color:var(--text-muted);">← Back to Home</a></span>
+          </div>
+        </div>
+      </div>
+    </main>
+
     <!-- PAGE 13: DEDICATED ADMIN DASHBOARD PAGE -->
     <main id="page-admin" class="app-page">
       <div class="page-banner">
         <div class="container">
-          <div class="pill-tag"><i class="fa-solid fa-chart-line"></i> Analytics & Dataset</div>
-          <h1 class="page-title">Admin Dashboard</h1>
-          <p class="page-sub">System metrics, user statistics, disease breakdown, and dataset configuration</p>
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+            <div>
+              <div class="pill-tag"><i class="fa-solid fa-chart-line"></i> Analytics &amp; Dataset</div>
+              <h1 class="page-title">Admin Dashboard</h1>
+              <p class="page-sub">System metrics, user statistics, disease breakdown, and dataset configuration</p>
+            </div>
+            <button class="btn-outline-sm danger" id="btn-admin-logout" style="display:flex;align-items:center;gap:8px;">
+              <i class="fa-solid fa-right-from-bracket"></i> Admin Logout
+            </button>
+          </div>
         </div>
       </div>
 
@@ -939,7 +982,7 @@
             <ul class="admin-list" id="adm-disease-list"></ul>
           </div>
           <div class="admin-box">
-            <h3><i class="fa-solid fa-database"></i> Dataset & Model Info</h3>
+            <h3><i class="fa-solid fa-database"></i> Dataset &amp; Model Info</h3>
             <div id="adm-dataset-info" style="font-size:0.9rem;line-height:1.6;color:var(--text-secondary);"></div>
           </div>
         </div>
