@@ -995,8 +995,8 @@ async function fetchAdminStats() {
   try {
     // Compute the same SHA-256 token as backend
     const encoder = new TextEncoder();
-    const data = encoder.encode("nailvision@gmail.com:nail@vision");
-    const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+    const msgBytes = encoder.encode("nailvision@gmail.com:nail@vision");
+    const hashBuffer = await crypto.subtle.digest("SHA-256", msgBytes);
     const hashArray = Array.from(new Uint8Array(hashBuffer));
     const adminToken = hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
 
