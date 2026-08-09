@@ -313,6 +313,15 @@ function handleRouting() {
     }
   });
 
+  // Update Mobile Bottom Nav Active Highlight
+  document.querySelectorAll(".mob-nav-item").forEach(item => {
+    if (item.getAttribute("data-route") === routeName) {
+      item.classList.add("active");
+    } else {
+      item.classList.remove("active");
+    }
+  });
+
   // Page Specific Trigger Handlers
   if (routeName === "history") renderScanHistory();
   if (routeName === "compare") renderCompareProgress();

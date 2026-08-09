@@ -1114,20 +1114,351 @@ section {
   .diag-name, .card-title-sm, .worry-head h3 { color: #000 !important; }
 }
 
-/* ============ MOBILE RESPONSIVE ============ */
-@media (max-width: 992px) {
-  .hero { grid-template-columns: 1fr; text-align: center; }
-  .hero-desc { margin: 0 auto 30px; }
-  .hero-actions, .hero-stats { justify-content: center; }
-  .about-grid, .detect-grid, .guide-cols, .admin-sections-grid, .admin-stats-grid { grid-template-columns: 1fr; }
-  .compare-grid { grid-template-columns: 1fr; }
-  .compare-arrow { transform: rotate(90deg); }
+/* ============================================================
+   MOBILE BOTTOM NAVIGATION BAR (App-style)
+   ============================================================ */
+.mobile-bottom-nav {
+  display: none;
+  align-items: center;
+  justify-content: space-around;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 2000;
+  background: rgba(7, 12, 24, 0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid var(--glass-border);
+  padding: 6px 0 max(8px, env(safe-area-inset-bottom));
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.5);
 }
 
+.mob-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-decoration: none;
+  color: var(--text-muted);
+  min-width: 52px;
+  padding: 4px 6px;
+  border-radius: 12px;
+  transition: var(--transition);
+  position: relative;
+}
+
+.mob-nav-item.active {
+  color: var(--primary-teal);
+}
+
+.mob-nav-item.active .mob-nav-icon {
+  background: rgba(0, 229, 255, 0.12);
+}
+
+.mob-nav-item:active {
+  transform: scale(0.92);
+}
+
+.mob-nav-icon {
+  width: 40px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  transition: var(--transition);
+}
+
+.mob-nav-label {
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  line-height: 1;
+}
+
+/* Center Scan Button - elevated pill */
+.mob-nav-scan-center {
+  color: #070C18;
+  margin-top: -18px;
+}
+
+.mob-nav-scan-center .mob-nav-label {
+  color: var(--primary-teal);
+  margin-top: 4px;
+}
+
+.mob-nav-icon-scan {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-teal), var(--accent-cyan));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  color: #070C18;
+  box-shadow: 0 4px 20px rgba(0, 229, 255, 0.5), 0 0 0 4px rgba(0, 229, 255, 0.12);
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+
+.mob-nav-scan-center:active .mob-nav-icon-scan {
+  transform: scale(0.92);
+  box-shadow: 0 2px 10px rgba(0, 229, 255, 0.4);
+}
+
+.mob-nav-scan-center.active .mob-nav-icon-scan {
+  box-shadow: 0 4px 25px rgba(0, 229, 255, 0.7), 0 0 0 6px rgba(0, 229, 255, 0.18);
+}
+
+/* Active indicator dot */
+.mob-nav-item.active::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--primary-teal);
+}
+
+.mob-nav-scan-center.active::after {
+  display: none;
+}
+
+/* ============================================================
+   LARGE DESKTOP — 1440px+
+   ============================================================ */
+@media (min-width: 1440px) {
+  .container { max-width: 1320px; }
+  .nav-container { max-width: 1380px; }
+  .hero { max-width: 1380px; }
+  .hero-title { font-size: 3.8rem; }
+  .sec-title { font-size: 2.6rem; }
+}
+
+/* ============================================================
+   TABLET LANDSCAPE — 992px – 1199px
+   ============================================================ */
+@media (max-width: 1199px) {
+  .hero { gap: 30px; }
+  .hero-title { font-size: 2.8rem; }
+  .footer-grid { grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 24px; }
+  .detect-grid { grid-template-columns: 1fr 1.05fr; gap: 20px; }
+  .nav-links { gap: 14px; }
+  .nav-link { font-size: 0.82rem; }
+  .nav-cta { display: none; }
+}
+
+/* ============================================================
+   TABLET PORTRAIT — 768px – 991px
+   ============================================================ */
+@media (max-width: 992px) {
+  /* App viewport: more bottom padding for mobile bottom nav area */
+  #app-viewport { padding-top: 72px; }
+
+  /* Hero */
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding-top: 40px;
+    padding-bottom: 40px;
+    gap: 30px;
+  }
+  .hero-desc { margin: 0 auto 30px; max-width: 500px; }
+  .hero-actions { justify-content: center; flex-wrap: wrap; }
+  .hero-stats { justify-content: center; flex-wrap: wrap; gap: 16px; }
+  .hero-visual { display: flex; justify-content: center; }
+  .holo-card { width: 260px; height: 300px; }
+
+  /* Grids */
+  .about-grid { grid-template-columns: 1fr; }
+  .detect-grid { grid-template-columns: 1fr; }
+  .guide-cols { grid-template-columns: 1fr; gap: 16px; }
+  .admin-sections-grid { grid-template-columns: 1fr; }
+  .admin-stats-grid { grid-template-columns: repeat(3, 1fr); }
+
+  /* Compare */
+  .compare-grid { grid-template-columns: 1fr; }
+  .compare-arrow { transform: rotate(90deg); display: flex; justify-content: center; }
+
+  /* Disclaimer */
+  .disclaimer-box { padding: 24px; }
+
+  /* Footer */
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+  .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+
+  /* Workflow */
+  .workflow-grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Page banner */
+  .page-banner { padding: 30px 0 20px; margin-bottom: 28px; }
+  .page-title { font-size: 1.8rem; }
+  .page-sub { font-size: 0.9rem; }
+}
+
+/* ============================================================
+   MOBILE — max 768px  (Hamburger menu + Bottom Nav)
+   ============================================================ */
 @media (max-width: 768px) {
-  .nav-links, .guest-nav-actions { display: none; }
+  /* Show mobile bottom nav */
+  .mobile-bottom-nav {
+    display: flex !important;
+  }
+
+  /* Add bottom padding so content doesn't hide behind bottom nav */
+  #app-viewport {
+    padding-top: 64px;
+    padding-bottom: 76px;
+  }
+
+  footer.footer {
+    padding-bottom: calc(76px + 20px);
+  }
+
+  /* Navbar adjustments */
+  .nav-links { display: none; }
+  .guest-nav-actions { display: none; }
+  .nav-cta { display: none; }
   .hamburger { display: flex; }
-  .hero-title { font-size: 2.2rem; }
-  .sec-title { font-size: 1.8rem; }
-  .footer-grid { grid-template-columns: 1fr; }
+  .navbar { padding: 10px 0; }
+  .nav-container { padding: 0 16px; }
+  .logo-text { font-size: 1.1rem; }
+
+  /* Hero */
+  .hero-title { font-size: 2rem; }
+  .hero-desc { font-size: 0.95rem; }
+  .btn-hero-cta { padding: 12px 22px; font-size: 0.95rem; }
+  .btn-glass { padding: 11px 18px; font-size: 0.88rem; }
+  .holo-card { width: 220px; height: 260px; }
+  .badge-top { left: -10px; font-size: 0.72rem; }
+  .badge-bottom { right: -10px; font-size: 0.72rem; }
+
+  /* Typography */
+  .sec-title { font-size: 1.7rem; }
+  .sec-sub { font-size: 0.92rem; }
+
+  /* Cards */
+  .about-card, .features-list-card { padding: 20px; }
+  .panel-card { padding: 16px; }
+  .w-card { padding: 20px; }
+
+  /* Photo guide */
+  .photo-guide-card { padding: 16px; }
+
+  /* Detect/Scan section */
+  .detect-grid { gap: 16px; }
+  .source-selector { gap: 8px; }
+  .drop-zone { padding: 28px 14px; }
+
+  /* Workflow */
+  .workflow-grid { grid-template-columns: 1fr; }
+
+  /* Admin */
+  .admin-stats-grid { grid-template-columns: 1fr; }
+
+  /* Footer */
+  .footer-grid { grid-template-columns: 1fr; gap: 20px; }
+  .footer { padding: 40px 0 24px; }
+  .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+
+  /* Disease grid */
+  .diseases-grid { grid-template-columns: 1fr; }
+
+  /* Disclaimer */
+  .disclaimer-box { padding: 20px; border-radius: var(--radius-lg); }
+
+  /* Result page */
+  .diag-top-row { flex-wrap: wrap; }
+  .diag-score-box { margin-left: auto; }
+  .result-actions-row { flex-direction: column; }
+  .result-actions-row a, .result-actions-row button { width: 100%; justify-content: center; }
+
+  /* Auth pages */
+  .auth-card-standalone { padding: 24px 20px; }
+  .auth-logo-header h2 { font-size: 1.35rem; }
+
+  /* Profile */
+  .prof-header { flex-direction: column; text-align: center; }
+  .prof-actions { flex-direction: column; }
+  .prof-actions a, .prof-actions button { width: 100%; justify-content: center; }
+
+  /* Compare */
+  .c-img-wrap { height: 160px; }
+
+  /* Section padding */
+  section { padding: 40px 0; }
+
+  /* Container */
+  .container { padding: 0 16px; }
+
+  /* Page banner */
+  .page-banner { padding: 24px 0 16px; margin-bottom: 20px; }
+  .page-title { font-size: 1.6rem; }
+}
+
+/* ============================================================
+   SMALL MOBILE — max 480px
+   ============================================================ */
+@media (max-width: 480px) {
+  html { font-size: 15px; }
+
+  .hero-title { font-size: 1.7rem; }
+  .hero-actions { flex-direction: column; align-items: stretch; }
+  .btn-hero-cta, .btn-glass { text-align: center; justify-content: center; }
+
+  .hero-stats { flex-direction: column; align-items: center; }
+  .stat-sep { display: none; }
+
+  .holo-card { width: 200px; height: 240px; }
+
+  .navbar { padding: 8px 0; }
+  .logo-text { font-size: 1rem; }
+  .logo-badge { width: 32px; height: 32px; font-size: 0.95rem; }
+
+  .sec-title { font-size: 1.5rem; }
+  .page-title { font-size: 1.4rem; }
+
+  .source-selector { grid-template-columns: 1fr; }
+  .camera-controls { flex-direction: column; }
+
+  .diag-badges-row { gap: 6px; }
+  .tag-badge { font-size: 0.72rem; }
+
+  .auth-card-standalone { padding: 20px 14px; border-radius: var(--radius-lg); }
+
+  .feedback-card { padding: 20px 14px; }
+  .star-rating { gap: 8px; font-size: 1.6rem; }
+
+  .admin-stats-grid { grid-template-columns: 1fr; }
+
+  .models-grid { grid-template-columns: 1fr; }
+
+  .mob-nav-item { min-width: 44px; }
+  .mob-nav-label { font-size: 0.6rem; }
+  .mob-nav-icon-scan { width: 46px; height: 46px; font-size: 1.1rem; }
+
+  /* Bottom nav safe area */
+  #app-viewport { padding-bottom: 72px; }
+  footer.footer { padding-bottom: calc(72px + 16px); }
+
+  .profile-card-full { padding: 20px 14px; }
+  .prof-stats-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ============================================================
+   VERY SMALL MOBILE — max 360px
+   ============================================================ */
+@media (max-width: 360px) {
+  html { font-size: 14px; }
+  .hero-title { font-size: 1.5rem; }
+  .page-title { font-size: 1.25rem; }
+  .mob-nav-label { display: none; }
+  .mob-nav-item { padding: 8px 4px; }
+  .mob-nav-icon-scan { width: 42px; height: 42px; }
+  .mobile-bottom-nav { padding: 8px 0 max(10px, env(safe-area-inset-bottom)); }
 }

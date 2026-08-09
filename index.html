@@ -990,6 +990,36 @@
     </div>
   </footer>
 
+  <!-- ============ MOBILE BOTTOM NAVIGATION BAR ============ -->
+  <nav class="mobile-bottom-nav" id="mobile-bottom-nav">
+    <a href="#/home" class="mob-nav-item" data-route="home" id="mob-btn-home">
+      <div class="mob-nav-icon"><i class="fa-solid fa-house"></i></div>
+      <span class="mob-nav-label">Home</span>
+    </a>
+    <a href="#/scan" class="mob-nav-item mob-nav-scan-center" data-route="scan" id="mob-btn-scan">
+      <div class="mob-nav-icon-scan">
+        <i class="fa-solid fa-camera"></i>
+      </div>
+      <span class="mob-nav-label">Scan</span>
+    </a>
+    <a href="#/diseases" class="mob-nav-item" data-route="diseases" id="mob-btn-diseases">
+      <div class="mob-nav-icon"><i class="fa-solid fa-notes-medical"></i></div>
+      <span class="mob-nav-label">Diseases</span>
+    </a>
+    <a href="#/history" class="mob-nav-item auth-only-link" data-route="history" id="mob-btn-history" style="display:none;">
+      <div class="mob-nav-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+      <span class="mob-nav-label">History</span>
+    </a>
+    <a href="#/login" class="mob-nav-item guest-link" data-route="login" id="mob-btn-login">
+      <div class="mob-nav-icon"><i class="fa-solid fa-right-to-bracket"></i></div>
+      <span class="mob-nav-label">Login</span>
+    </a>
+    <a href="#/profile" class="mob-nav-item auth-only-link" data-route="profile" id="mob-btn-profile" style="display:none;">
+      <div class="mob-nav-icon"><i class="fa-solid fa-user"></i></div>
+      <span class="mob-nav-label">Profile</span>
+    </a>
+  </nav>
+
   <script src="app.js"></script>
 </body>
 </html>
