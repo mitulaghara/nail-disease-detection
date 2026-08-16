@@ -1,16 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NailVision AI – AI-Powered Preliminary Nail Health Screening</title>
-  <meta name="description" content="NailVision AI is an AI-powered preliminary nail health screening web application designed to analyze visible characteristics of nail images." />
+  <meta name="description"
+    content="NailVision AI is an AI-powered preliminary nail health screening web application designed to analyze visible characteristics of nail images." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
 
   <!-- ============ AMBIENT BACKGROUND ============ -->
@@ -30,7 +35,7 @@
         </div>
         <span class="logo-text">NailVision <span class="logo-highlight">AI</span></span>
       </a>
-      
+
       <ul class="nav-links">
         <li><a href="#/home" class="nav-link" data-route="home">Home</a></li>
         <li><a href="#/scan" class="nav-link" data-route="scan">Scan My Nail</a></li>
@@ -38,8 +43,10 @@
         <li><a href="#/accuracy" class="nav-link" data-route="accuracy">Accuracy</a></li>
         <li><a href="#/help" class="nav-link" data-route="help">Help</a></li>
         <li><a href="#/feedback" class="nav-link" data-route="feedback">Feedback</a></li>
-        <li class="auth-only-link" style="display:none;"><a href="#/history" class="nav-link" data-route="history">Scan History</a></li>
-        <li class="auth-only-link" style="display:none;"><a href="#/compare" class="nav-link" data-route="compare">Compare Progress</a></li>
+        <li class="auth-only-link" style="display:none;"><a href="#/history" class="nav-link" data-route="history">Scan
+            History</a></li>
+        <li class="auth-only-link" style="display:none;"><a href="#/compare" class="nav-link"
+            data-route="compare">Compare Progress</a></li>
       </ul>
 
       <div class="nav-right-group">
@@ -80,7 +87,7 @@
       </div>
       <button class="drawer-close" id="drawer-close"><i class="fa-solid fa-xmark"></i></button>
     </div>
-    
+
     <div class="drawer-user-card" id="drawer-user-card">
       <i class="fa-solid fa-circle-user avatar-icon"></i>
       <div class="d-user-meta">
@@ -96,9 +103,12 @@
       <li><a href="#/accuracy" class="drawer-item"><i class="fa-solid fa-bullseye"></i> Accuracy Info</a></li>
       <li><a href="#/help" class="drawer-item"><i class="fa-solid fa-circle-question"></i> Help</a></li>
       <li><a href="#/feedback" class="drawer-item"><i class="fa-solid fa-comment-dots"></i> Feedback</a></li>
-      <li class="auth-only-link" style="display:none;"><a href="#/history" class="drawer-item"><i class="fa-solid fa-clock-rotate-left"></i> Scan History</a></li>
-      <li class="auth-only-link" style="display:none;"><a href="#/compare" class="drawer-item"><i class="fa-solid fa-code-compare"></i> Compare Progress</a></li>
-      <li class="auth-only-link" style="display:none;"><a href="#/profile" class="drawer-item"><i class="fa-solid fa-user"></i> My Profile</a></li>
+      <li class="auth-only-link" style="display:none;"><a href="#/history" class="drawer-item"><i
+            class="fa-solid fa-clock-rotate-left"></i> Scan History</a></li>
+      <li class="auth-only-link" style="display:none;"><a href="#/compare" class="drawer-item"><i
+            class="fa-solid fa-code-compare"></i> Compare Progress</a></li>
+      <li class="auth-only-link" style="display:none;"><a href="#/profile" class="drawer-item"><i
+            class="fa-solid fa-user"></i> My Profile</a></li>
       <li><a href="#/login" class="drawer-item guest-link"><i class="fa-solid fa-right-to-bracket"></i> Login</a></li>
       <li><a href="#/register" class="drawer-item guest-link"><i class="fa-solid fa-user-plus"></i> Register</a></li>
       <li><a href="#/admin" class="drawer-item"><i class="fa-solid fa-chart-line"></i> Admin Dashboard</a></li>
@@ -121,9 +131,11 @@
             <span class="text-gradient">AI-Powered Preliminary Nail Health Screening</span>
           </h1>
           <p class="hero-desc">
-            Upload or capture a clear photo of your fingernail to receive an immediate AI-based preliminary screening result, visible characteristics analysis, prevention tips, and recommendations. No registration required to scan.
+            Upload or capture a clear photo of your fingernail to receive an immediate AI-based preliminary screening
+            result, visible characteristics analysis, prevention tips, and recommendations. No registration required to
+            scan.
           </p>
-          
+
           <div class="hero-actions">
             <a href="#/scan" class="btn-hero-cta">
               <i class="fa-solid fa-camera"></i> SCAN MY NAIL
@@ -155,17 +167,20 @@
           <div class="holo-card">
             <div class="radar-sweep"></div>
             <div class="scan-beam"></div>
-            
+
             <div class="nail-graphic">
-              <svg viewBox="0 0 160 180" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:140px;height:160px;">
-                <path d="M40 50 C40 20, 120 20, 120 50 L120 170 L40 170 Z" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.15)" stroke-width="2"/>
-                <path d="M52 45 C52 28, 108 28, 108 45 L108 105 C108 115, 52 115, 52 105 Z" fill="url(#nailHolo)" stroke="var(--primary-teal)" stroke-width="2"/>
-                <circle cx="80" cy="70" r="25" stroke="var(--accent-cyan)" stroke-width="1.5" stroke-dasharray="4 2"/>
-                <circle cx="80" cy="70" r="4" fill="var(--primary-teal)"/>
+              <svg viewBox="0 0 160 180" fill="none" xmlns="http://www.w3.org/2000/svg"
+                style="width:140px;height:160px;">
+                <path d="M40 50 C40 20, 120 20, 120 50 L120 170 L40 170 Z" fill="rgba(255,255,255,0.03)"
+                  stroke="rgba(255,255,255,0.15)" stroke-width="2" />
+                <path d="M52 45 C52 28, 108 28, 108 45 L108 105 C108 115, 52 115, 52 105 Z" fill="url(#nailHolo)"
+                  stroke="var(--primary-teal)" stroke-width="2" />
+                <circle cx="80" cy="70" r="25" stroke="var(--accent-cyan)" stroke-width="1.5" stroke-dasharray="4 2" />
+                <circle cx="80" cy="70" r="4" fill="var(--primary-teal)" />
                 <defs>
                   <linearGradient id="nailHolo" x1="52" y1="28" x2="108" y2="115" gradientUnits="userSpaceOnUse">
-                    <stop stop-color="rgba(0, 245, 160, 0.25)"/>
-                    <stop offset="1" stop-color="rgba(99, 102, 241, 0.15)"/>
+                    <stop stop-color="rgba(0, 245, 160, 0.25)" />
+                    <stop offset="1" stop-color="rgba(99, 102, 241, 0.15)" />
                   </linearGradient>
                 </defs>
               </svg>
@@ -191,23 +206,32 @@
               <div class="pill-tag"><i class="fa-solid fa-lightbulb"></i> Educational Overview</div>
               <h2 class="sec-title">What is NailVision AI?</h2>
               <p class="about-p">
-                <strong>NailVision AI</strong> uses computer vision and machine learning algorithms to analyze visible characteristics of fingernail images (such as color spectrum variations, surface texture roughness, and geometric curvature) and provide a <em>preliminary screening result</em>.
+                <strong>NailVision AI</strong> uses computer vision and machine learning algorithms to analyze visible
+                characteristics of fingernail images (such as color spectrum variations, surface texture roughness, and
+                geometric curvature) and provide a <em>preliminary screening result</em>.
               </p>
               <div class="notice-box-light">
                 <i class="fa-solid fa-circle-info"></i>
                 <div>
-                  <strong>Non-Medical Disclaimer:</strong> NailVision AI is designed solely for educational awareness and preliminary health screening. It does <strong>not</strong> provide a medical diagnosis and cannot replace evaluation by a qualified healthcare professional or dermatologist.
+                  <strong>Non-Medical Disclaimer:</strong> NailVision AI is designed solely for educational awareness
+                  and preliminary health screening. It does <strong>not</strong> provide a medical diagnosis and cannot
+                  replace evaluation by a qualified healthcare professional or dermatologist.
                 </div>
               </div>
             </div>
             <div class="features-list-card">
               <h3>Key Features</h3>
               <ul class="feat-check-list">
-                <li><i class="fa-solid fa-check"></i> <strong>No Login Required:</strong> Instant scanning for all visitors.</li>
-                <li><i class="fa-solid fa-check"></i> <strong>Computer Vision Pipeline:</strong> HSV color, Sobel texture, & convexity analysis.</li>
-                <li><i class="fa-solid fa-check"></i> <strong>Automated Quality Check:</strong> Detects non-nail or blurry photos.</li>
-                <li><i class="fa-solid fa-check"></i> <strong>Actionable Guidance:</strong> Why this result, possible causes & prevention.</li>
-                <li><i class="fa-solid fa-check"></i> <strong>Printable PDF Report:</strong> Generate clean screening reports instantly.</li>
+                <li><i class="fa-solid fa-check"></i> <strong>No Login Required:</strong> Instant scanning for all
+                  visitors.</li>
+                <li><i class="fa-solid fa-check"></i> <strong>Computer Vision Pipeline:</strong> HSV color, Sobel
+                  texture, & convexity analysis.</li>
+                <li><i class="fa-solid fa-check"></i> <strong>Automated Quality Check:</strong> Detects non-nail or
+                  blurry photos.</li>
+                <li><i class="fa-solid fa-check"></i> <strong>Actionable Guidance:</strong> Why this result, possible
+                  causes & prevention.</li>
+                <li><i class="fa-solid fa-check"></i> <strong>Printable PDF Report:</strong> Generate clean screening
+                  reports instantly.</li>
               </ul>
             </div>
           </div>
@@ -261,16 +285,19 @@
               <h3>Important Disclaimer</h3>
             </div>
             <p class="disc-p">
-              NailVision AI is intended for preliminary screening and educational purposes only. It does not provide a medical diagnosis and should not replace evaluation by a qualified healthcare professional.
+              NailVision AI is intended for preliminary screening and educational purposes only. It does not provide a
+              medical diagnosis and should not replace evaluation by a qualified healthcare professional.
             </p>
             <p class="disc-p">
-              The model has not been validated using real-world smartphone images under different lighting conditions, camera qualities, or skin tones.
+              The model has not been validated using real-world smartphone images under different lighting conditions,
+              camera qualities, or skin tones.
             </p>
             <p class="disc-p">
               The labels used to train/evaluate the model have not been clinically verified by dermatologists.
             </p>
             <p class="disc-p strong-disc">
-              AI predictions may be inaccurate. If you have persistent, worsening, painful, or concerning nail changes, consult a qualified healthcare professional.
+              AI predictions may be inaccurate. If you have persistent, worsening, painful, or concerning nail changes,
+              consult a qualified healthcare professional.
             </p>
           </div>
         </div>
@@ -382,8 +409,10 @@
                 </div>
               </div>
               <div class="camera-controls">
-                <button class="btn-secondary-sm" id="btn-switch-cam"><i class="fa-solid fa-camera-rotate"></i> Flip Camera</button>
-                <button class="btn-teal" id="btn-capture-photo"><i class="fa-solid fa-circle-dot"></i> CAPTURE PHOTO</button>
+                <button class="btn-secondary-sm" id="btn-switch-cam"><i class="fa-solid fa-camera-rotate"></i> Flip
+                  Camera</button>
+                <button class="btn-teal" id="btn-capture-photo"><i class="fa-solid fa-circle-dot"></i> CAPTURE
+                  PHOTO</button>
               </div>
             </div>
 
@@ -408,8 +437,10 @@
               <h3 id="val-error-title">We couldn't get a clear enough view of the nail</h3>
               <p id="val-error-msg">The image does not contain human finger/nail skin features or is too blurry.</p>
               <div class="val-error-actions">
-                <button class="btn-teal-sm" id="btn-retake-photo"><i class="fa-solid fa-camera"></i> RETAKE PHOTO</button>
-                <button class="btn-glass-sm" id="btn-upload-another"><i class="fa-solid fa-upload"></i> UPLOAD ANOTHER IMAGE</button>
+                <button class="btn-teal-sm" id="btn-retake-photo"><i class="fa-solid fa-camera"></i> RETAKE
+                  PHOTO</button>
+                <button class="btn-glass-sm" id="btn-upload-another"><i class="fa-solid fa-upload"></i> UPLOAD ANOTHER
+                  IMAGE</button>
               </div>
             </div>
 
@@ -454,7 +485,8 @@
         <div class="container">
           <div class="pill-tag"><i class="fa-solid fa-square-poll-vertical"></i> Clinical Analysis</div>
           <h1 class="page-title">AI Prediction Result</h1>
-          <p class="page-sub">Review your preliminary AI screening results, visible features, causes, and care guidance below</p>
+          <p class="page-sub">Review your preliminary AI screening results, visible features, causes, and care guidance
+            below</p>
         </div>
       </div>
 
@@ -476,9 +508,12 @@
 
             <div class="diag-badges-row">
               <div class="tag-badge" id="res-sev-badge">Severity: <span id="res-sev">Normal</span></div>
-              <div class="tag-badge status-badge" id="res-status-badge">Status: <span id="res-status">Screened</span></div>
-              <div class="tag-badge" id="res-model-badge"><i class="fa-solid fa-cpu"></i> <span id="res-model-name">MobileNetV3</span></div>
-              <div class="tag-badge" id="res-time-badge"><i class="fa-solid fa-stopwatch"></i> <span id="res-time">8ms</span></div>
+              <div class="tag-badge status-badge" id="res-status-badge">Status: <span id="res-status">Screened</span>
+              </div>
+              <div class="tag-badge" id="res-model-badge"><i class="fa-solid fa-cpu"></i> <span
+                  id="res-model-name">MobileNetV3</span></div>
+              <div class="tag-badge" id="res-time-badge"><i class="fa-solid fa-stopwatch"></i> <span
+                  id="res-time">8ms</span></div>
             </div>
           </div>
 
@@ -522,10 +557,12 @@
               <h3>SHOULD YOU WORRY?</h3>
             </div>
             <p class="worry-body" id="res-worry-txt">
-              This result is not a confirmed diagnosis. If the nail changes persist, worsen, or cause discomfort, consider consulting a qualified healthcare professional.
+              This result is not a confirmed diagnosis. If the nail changes persist, worsen, or cause discomfort,
+              consider consulting a qualified healthcare professional.
             </p>
             <div class="rec-highlight-box">
-              <strong>RECOMMENDATION:</strong> <span id="res-recommendation-txt">This may require professional evaluation by a dermatologist.</span>
+              <strong>RECOMMENDATION:</strong> <span id="res-recommendation-txt">This may require professional
+                evaluation by a dermatologist.</span>
             </div>
           </div>
 
@@ -560,7 +597,8 @@
         <div class="container">
           <div class="pill-tag"><i class="fa-solid fa-database"></i> Supported Categories</div>
           <h1 class="page-title">Supported Diseases</h1>
-          <p class="page-sub">The current NailVision AI model classifies images across these 6 distinct nail condition categories</p>
+          <p class="page-sub">The current NailVision AI model classifies images across these 6 distinct nail condition
+            categories</p>
         </div>
       </div>
 
@@ -575,7 +613,8 @@
         <div class="container">
           <div class="pill-tag"><i class="fa-solid fa-bullseye"></i> AI Model Performance</div>
           <h1 class="page-title">Accuracy & Model Information</h1>
-          <p class="page-sub">Evaluated across transfer learning neural architectures trained on 3,835 annotated images</p>
+          <p class="page-sub">Evaluated across transfer learning neural architectures trained on 3,835 annotated images
+          </p>
         </div>
       </div>
 
@@ -585,15 +624,20 @@
             <div class="rec-badge">Default</div>
             <div class="m-compare-icon"><i class="fa-solid fa-bolt"></i></div>
             <h3>MobileNetV3</h3>
-            <p class="m-compare-desc">Lightweight depthwise separable convolutions optimized for fast mobile & web browser inference.</p>
+            <p class="m-compare-desc">Lightweight depthwise separable convolutions optimized for fast mobile & web
+              browser inference.</p>
             <div class="m-metrics">
               <div class="m-metric-row">
                 <span class="m-metric-lbl">Accuracy: 94.2%</span>
-                <div class="m-metric-track"><div class="m-metric-fill" style="width:94.2%"></div></div>
+                <div class="m-metric-track">
+                  <div class="m-metric-fill" style="width:94.2%"></div>
+                </div>
               </div>
               <div class="m-metric-row">
                 <span class="m-metric-lbl">Inference Speed: ~8ms</span>
-                <div class="m-metric-track"><div class="m-metric-fill" style="width:95%"></div></div>
+                <div class="m-metric-track">
+                  <div class="m-metric-fill" style="width:95%"></div>
+                </div>
               </div>
             </div>
           </div>
@@ -601,15 +645,20 @@
           <div class="m-compare-card">
             <div class="m-compare-icon"><i class="fa-solid fa-bullseye"></i></div>
             <h3>EfficientNetB0</h3>
-            <p class="m-compare-desc">Compound scaling of network width, depth, and resolution yielding highest top-1 classification precision.</p>
+            <p class="m-compare-desc">Compound scaling of network width, depth, and resolution yielding highest top-1
+              classification precision.</p>
             <div class="m-metrics">
               <div class="m-metric-row">
                 <span class="m-metric-lbl">Accuracy: 96.8%</span>
-                <div class="m-metric-track"><div class="m-metric-fill" style="width:96.8%"></div></div>
+                <div class="m-metric-track">
+                  <div class="m-metric-fill" style="width:96.8%"></div>
+                </div>
               </div>
               <div class="m-metric-row">
                 <span class="m-metric-lbl">Inference Speed: ~14ms</span>
-                <div class="m-metric-track"><div class="m-metric-fill" style="width:80%"></div></div>
+                <div class="m-metric-track">
+                  <div class="m-metric-fill" style="width:80%"></div>
+                </div>
               </div>
             </div>
           </div>
@@ -617,15 +666,20 @@
           <div class="m-compare-card">
             <div class="m-compare-icon"><i class="fa-solid fa-layer-group"></i></div>
             <h3>ResNet50</h3>
-            <p class="m-compare-desc">50-layer deep residual network preventing gradient vanishing across intricate medical features.</p>
+            <p class="m-compare-desc">50-layer deep residual network preventing gradient vanishing across intricate
+              medical features.</p>
             <div class="m-metrics">
               <div class="m-metric-row">
                 <span class="m-metric-lbl">Accuracy: 95.1%</span>
-                <div class="m-metric-track"><div class="m-metric-fill" style="width:95.1%"></div></div>
+                <div class="m-metric-track">
+                  <div class="m-metric-fill" style="width:95.1%"></div>
+                </div>
               </div>
               <div class="m-metric-row">
                 <span class="m-metric-lbl">Inference Speed: ~22ms</span>
-                <div class="m-metric-track"><div class="m-metric-fill" style="width:65%"></div></div>
+                <div class="m-metric-track">
+                  <div class="m-metric-fill" style="width:65%"></div>
+                </div>
               </div>
             </div>
           </div>
@@ -634,7 +688,9 @@
         <div class="realworld-note-box">
           <i class="fa-solid fa-triangle-exclamation" style="color:var(--accent-gold);font-size:1.4rem;"></i>
           <div>
-            <strong>Real-World Performance Note:</strong> Dataset benchmark accuracy is evaluated on controlled dataset images. Real-world smartphone performance may differ based on ambient lighting conditions, camera sensor quality, finger focus distance, and skin tone variations.
+            <strong>Real-World Performance Note:</strong> Dataset benchmark accuracy is evaluated on controlled dataset
+            images. Real-world smartphone performance may differ based on ambient lighting conditions, camera sensor
+            quality, finger focus distance, and skin tone variations.
           </div>
         </div>
       </div>
@@ -646,7 +702,8 @@
         <div class="container">
           <div class="pill-tag"><i class="fa-solid fa-circle-question"></i> FAQs & Guidance</div>
           <h1 class="page-title">Help & FAQs</h1>
-          <p class="page-sub">Learn how to capture good photos, interpret confidence scores, and use NailVision AI features</p>
+          <p class="page-sub">Learn how to capture good photos, interpret confidence scores, and use NailVision AI
+            features</p>
         </div>
       </div>
 
@@ -655,7 +712,8 @@
           <div class="faq-item">
             <div class="faq-q"><i class="fa-solid fa-camera"></i> How do I take a good nail photo?</div>
             <div class="faq-a">
-              Ensure bright, natural lighting. Clean the nail and remove any polish. Hold the camera 10–15 cm away, focused sharply on a single fingernail against a plain background.
+              Ensure bright, natural lighting. Clean the nail and remove any polish. Hold the camera 10–15 cm away,
+              focused sharply on a single fingernail against a plain background.
             </div>
           </div>
           <div class="faq-item">
@@ -667,19 +725,25 @@
           <div class="faq-item">
             <div class="faq-q"><i class="fa-solid fa-brain"></i> How does AI prediction work?</div>
             <div class="faq-a">
-              The image is preprocessed with OpenCV to validate skin tone and structure. A convolutional deep learning model (e.g. MobileNetV3) then analyzes color distributions, edge roughness, and geometric curvature to compute a confidence score across 6 target classes.
+              The image is preprocessed with OpenCV to validate skin tone and structure. A convolutional deep learning
+              model (e.g. MobileNetV3) then analyzes color distributions, edge roughness, and geometric curvature to
+              compute a confidence score across 6 target classes.
             </div>
           </div>
           <div class="faq-item">
             <div class="faq-q"><i class="fa-solid fa-percent"></i> What do confidence and severity mean?</div>
             <div class="faq-a">
-              <strong>Confidence Score</strong> indicates the mathematical probability generated by the AI model based on visual patterns. <strong>Severity Level</strong> categorizes the condition's typical triage priority (Normal, Circulatory Review, Dermatological Review, Medical Consultation, URGENT Evaluation).
+              <strong>Confidence Score</strong> indicates the mathematical probability generated by the AI model based
+              on visual patterns. <strong>Severity Level</strong> categorizes the condition's typical triage priority
+              (Normal, Circulatory Review, Dermatological Review, Medical Consultation, URGENT Evaluation).
             </div>
           </div>
           <div class="faq-item">
             <div class="faq-q"><i class="fa-solid fa-floppy-disk"></i> How do I save a scan or generate a PDF?</div>
             <div class="faq-a">
-              After receiving your prediction result, click <strong>GENERATE PDF REPORT</strong> to download or print a formatted document. Click <strong>SAVE RESULT</strong> to store it in your scan history (requires account login).
+              After receiving your prediction result, click <strong>GENERATE PDF REPORT</strong> to download or print a
+              formatted document. Click <strong>SAVE RESULT</strong> to store it in your scan history (requires account
+              login).
             </div>
           </div>
         </div>
@@ -824,7 +888,8 @@
 
           <div class="auth-footer-links">
             <span>Don't have an account? <a href="#/register">Register here</a></span>
-            <span style="margin-top:8px;display:block;"><a href="#/scan" style="color:var(--text-muted);">Continue scanning as Guest</a></span>
+            <span style="margin-top:8px;display:block;"><a href="#/scan" style="color:var(--text-muted);">Continue
+                scanning as Guest</a></span>
           </div>
         </div>
       </div>
@@ -901,7 +966,8 @@
           <div class="prof-actions">
             <a href="#/history" class="btn-teal-sm"><i class="fa-solid fa-clock-rotate-left"></i> View Saved History</a>
             <a href="#/scan" class="btn-glass-sm"><i class="fa-solid fa-camera"></i> Start New Scan</a>
-            <button class="btn-outline-sm danger" id="btn-logout-profile"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+            <button class="btn-outline-sm danger" id="btn-logout-profile"><i class="fa-solid fa-right-from-bracket"></i>
+              Logout</button>
           </div>
         </div>
       </div>
@@ -931,7 +997,8 @@
 
             <div class="form-error" id="admin-login-error" style="display:none;"></div>
 
-            <button type="submit" class="btn-teal-full" style="background:linear-gradient(135deg,#FF4D4D,#FF8C00);color:#FFF;">
+            <button type="submit" class="btn-teal-full"
+              style="background:linear-gradient(135deg,#FF4D4D,#FF8C00);color:#FFF;">
               <i class="fa-solid fa-shield-halved"></i> ACCESS ADMIN PANEL
             </button>
           </form>
@@ -953,7 +1020,8 @@
               <h1 class="page-title">Admin Dashboard</h1>
               <p class="page-sub">System metrics, user statistics, disease breakdown, and dataset configuration</p>
             </div>
-            <button class="btn-outline-sm danger" id="btn-admin-logout" style="display:flex;align-items:center;gap:8px;">
+            <button class="btn-outline-sm danger" id="btn-admin-logout"
+              style="display:flex;align-items:center;gap:8px;">
               <i class="fa-solid fa-right-from-bracket"></i> Admin Logout
             </button>
           </div>
@@ -1001,7 +1069,8 @@
             <span class="logo-text">NailVision <span class="logo-highlight">AI</span></span>
           </a>
           <p class="footer-desc">
-            AI-powered preliminary nail health screening platform. Built with FastAPI, OpenCV, and deep learning transfer architectures.
+            AI-powered preliminary nail health screening platform. Built with FastAPI, OpenCV, and deep learning
+            transfer architectures.
           </p>
         </div>
         <div class="footer-col">
@@ -1049,7 +1118,8 @@
       <div class="mob-nav-icon"><i class="fa-solid fa-notes-medical"></i></div>
       <span class="mob-nav-label">Diseases</span>
     </a>
-    <a href="#/history" class="mob-nav-item auth-only-link" data-route="history" id="mob-btn-history" style="display:none;">
+    <a href="#/history" class="mob-nav-item auth-only-link" data-route="history" id="mob-btn-history"
+      style="display:none;">
       <div class="mob-nav-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
       <span class="mob-nav-label">History</span>
     </a>
@@ -1057,7 +1127,8 @@
       <div class="mob-nav-icon"><i class="fa-solid fa-right-to-bracket"></i></div>
       <span class="mob-nav-label">Login</span>
     </a>
-    <a href="#/profile" class="mob-nav-item auth-only-link" data-route="profile" id="mob-btn-profile" style="display:none;">
+    <a href="#/profile" class="mob-nav-item auth-only-link" data-route="profile" id="mob-btn-profile"
+      style="display:none;">
       <div class="mob-nav-icon"><i class="fa-solid fa-user"></i></div>
       <span class="mob-nav-label">Profile</span>
     </a>
@@ -1065,4 +1136,5 @@
 
   <script src="app.js"></script>
 </body>
+
 </html>

@@ -22,3 +22,7 @@ Thumbs.db
 *.h5
 *.pkl
 *.pt
+
+# Datasets
+dataset/
+

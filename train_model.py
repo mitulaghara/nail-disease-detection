@@ -18,7 +18,7 @@ IMG_SIZE = (224, 224)
 BATCH_SIZE = 32
 NUM_CLASSES = 6
 EPOCHS = 10
-DATASET_DIR = "./dataset"  # Path to Kaggle Dataset
+DATASET_DIR = "./dataset/data"  # Path to Kaggle Dataset (contains train/ & validation/)
 
 def build_transfer_model(architecture="mobilenetv3"):
     if architecture == "mobilenetv3":
@@ -46,8 +46,63 @@ def build_transfer_model(architecture="mobilenetv3"):
                   metrics=['accuracy'])
     return model
 
-if __name__ == "__main__":
-    print("Initializing Transfer Learning Training Pipeline...")
+def train():
+    train_path = os.path.join(DATASET_DIR, "train")
+    val_path = os.path.join(DATASET_DIR, "validation")
+
+    if not os.path.exists(train_path):
+        train_path = DATASET_DIR
+
+    train_datagen = ImageDataGenerator(
+        rescale=1./255,
+        rotation_range=20,
+        width_shift_range=0.2,
+        height_shift_range=0.2,
+        horizontal_flip=True,
+        fill_mode='nearest'
+    )
+
+    val_datagen = ImageDataGenerator(rescale=1./255)
+
+    print(f"Loading training data from: {train_path}")
+    train_generator = train_datagen.flow_from_directory(
+        train_path,
+        target_size=IMG_SIZE,
+        batch_size=BATCH_SIZE,
+        class_mode='categorical'
+    )
+
+    val_generator = None
+    if os.path.exists(val_path):
+        print(f"Loading validation data from: {val_path}")
+        val_generator = val_datagen.flow_from_directory(
+            val_path,
+            target_size=IMG_SIZE,
+            batch_size=BATCH_SIZE,
+            class_mode='categorical'
+        )
+
     model = build_transfer_model(architecture="mobilenetv3")
     model.summary()
-    print("Training script ready for Kaggle dataset execution.")
+
+    print(f"\nClasses detected: {train_generator.class_indices}")
+
+    if val_generator:
+        history = model.fit(
+            train_generator,
+            epochs=EPOCHS,
+            validation_data=val_generator
+        )
+    else:
+        history = model.fit(
+            train_generator,
+            epochs=EPOCHS
+        )
+
+    model.save("nail_disease_mobilenetv3.h5")
+    print("Model saved to nail_disease_mobilenetv3.h5")
+    return model
+
+if __name__ == "__main__":
+    print("Initializing Transfer Learning Training Pipeline...")
+    train()
